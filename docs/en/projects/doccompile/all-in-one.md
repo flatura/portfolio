@@ -13,8 +13,8 @@ This page is assembled from compact project documentation sections. Individual s
 - [Architecture and Integrations](#architecture-and-integrations)
 - [Security, Quality, and Operations](#security-quality-and-operations)
 - [Decisions, Trade-offs, and Risks](#decisions-trade-offs-and-risks)
-- [Roadmap and Demonstration](#roadmap-and-demonstration)
-- [Architecture Decision Records](#architecture-decision-records)
+- [Outcome, freeze, and demonstration](#outcome-freeze-and-demonstration)
+- [Decision catalog](#decision-catalog)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 {% include-markdown "./01-overview.md" heading-offset=1 %}
@@ -27,6 +27,6 @@ This page is assembled from compact project documentation sections. Individual s
 {% include-markdown "./08-decisions-trade-offs-and-risks.md" heading-offset=1 %}
 {% include-markdown "./09-roadmap-and-demonstration.md" heading-offset=1 %}
 
-## Architecture Decision Records
+## Decision catalog
 
-See [Architecture Decision Records](adr/index.md).
+See the [decision catalog](decisions/index.md). The previous page [adr/index.md](adr/index.md) only redirects there.

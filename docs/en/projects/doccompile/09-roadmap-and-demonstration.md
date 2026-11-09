@@ -1,62 +1,91 @@
-# Roadmap and Demonstration
+# Outcome, freeze, and demonstration
 
-## Implemented
+## Status at the freeze
 
-The working foundation, as described in product materials (confirm against the product repository before treating any line as a hard inventory):
+DocCompile reached a working SaaS and architecture case. Active feature development stopped after a competitive check and a re-evaluation of product differentiation. The decision record is [PDR-001](decisions/PDR-001-product-freeze.md).
+
+The implemented foundation:
 
 * Markdown / GFM renderer;
 * Mermaid and architecture icons;
-* professional themes, images/assets, print layout, PDF, pagination hardening;
-* local-first rendering in a client-side SPA;
-* AWS delivery (CloudFront, private S3 / OAC);
+* professional themes, images and assets, print layout, and PDF;
+* a local-first browser workflow;
+* CloudFront + private S3 / OAC;
 * Terraform and GitHub Actions with OIDC;
-* Cognito authentication and admin control plane with USER / ADMIN / SUPER_ADMIN;
+* Cognito authentication and RBAC: USER / ADMIN / SUPER_ADMIN;
+* an administrative control plane;
 * runtime configuration and versioned prompts with publish / rollback;
-* AI transformations for at least ADR, requirements (FR/NFR, business rules / constraints), and Resume / CV;
-* credits / cost controls and a Paddle billing contour;
-* transformation history and admin observability.
+* AI transformations for ADR, requirements, System Design, and Resume / CV;
+* credits and cost controls;
+* a Paddle billing contour;
+* transformation history and administrative observability.
 
-Not claimed as implemented: Step Functions Harness, ECS Fargate workers, Evidence / Canonical Fact Model, Situations, Patch Compile, GitHub App / CLI as a shipped workflow.
+The exact production state of individual integrations should be confirmed in the product repository. This pack was checked against `flatura/doc_forge` at `c67b4a7` (2026-09-15).
 
-## Current / next focus
+## Explored and deliberately not built
 
-Epoch numbers are provisional. Prefer the product repository if it has a newer roadmap.
+The following directions were designed in some depth. After the product re-evaluation they are not an active roadmap:
 
-| Epoch | Focus | Status |
+| Direction | Architectural idea | Status |
 |---|---|---|
-| - | Renderer, SaaS contour, first AI transformations, credits / Paddle | Implemented |
-| E22 | Product and Compiler quality telemetry; Compiler publication lifecycle (PUBLIC / INTERNAL / DISABLED) | Next |
-| E23 | Universal Transformation Harness; Artifact Contract | Planned |
-| E24 | Evidence / Canonical Fact Model | Planned |
-| E25 | Compiler specification; custom output templates | Planned |
-| E26 | Reference-quality Requirements Compiler | Planned |
-| E27 | API Contract Compiler; Mermaid quality engine | Planned |
-| E28 | Page-accurate publishing; Resume Compiler hardening | Planned |
-| E29 | CLI / Git-native workflow | Planned |
-| E30 | Situation engine | Planned |
-| E31 | First Situation packs | Planned |
-| E32 | Patch Compile | Planned |
-| E33 | Organization rules / custom validators | Planned |
-| E34 | GitHub App / CI integration | Planned |
+| Transformation Harness | A generic bounded workflow instead of per-Compiler orchestration | Design explored. [ADR-009](decisions/ADR-009-harness.md) |
+| Artifact Contract | An explicit success / warning / fail contract | Design explored |
+| Evidence / canonical facts | Grounding and provenance | Design explored |
+| Step Functions workflow | generate, then validate, then verify, then repair | Design explored. Not in Terraform |
+| Custom Compiler specification | Separate invariants from the output template | Design explored |
+| Git / CLI sinks | Return the result to an existing docs-as-code workflow | Design explored. [ADR-010](decisions/ADR-010-processing-layer.md) |
+| Situations | Consistent multi-artifact packs | Design explored |
+| Patch Compile | A brownfield update instead of full regeneration | Design explored |
+| ECS / deterministic publishing | Specialized compute when needed | Design explored. Not in Terraform |
 
-## Screenshots and Demo
+The stop is not a technical impossibility. The next layer did not get a sufficient product basis.
 
-Screenshots are not fabricated in this pack. Add verified assets under `docs/assets/doccompile/` when they exist in the product repository. Recommended set:
+## Why the roadmap is frozen
 
-* `editor_main.png` - main editor / compiler interface;
-* `mermaid_document.png` - document with Mermaid and architecture icons;
-* `transformation_before_after.png` - AI transformation input vs output;
-* `admin_history.png` - admin transformation history / observability.
+The competitive check showed that renderer and editor features are a mature category already covered by free tools. Continuing development would have been a feature-parity race.
 
-Architecture is documented as diagrams in [Architecture and Integrations](06-architecture-and-integrations.md) rather than a static PNG.
+AI transformation remained a possible differentiator, and the project did not get enough confirmation of the commercial questions:
 
-Live URL, sample requests, and GIFs should be linked here only after they are confirmed.
+```text
+Will users switch?
+Will they pay?
+Will they return for the second and tenth document?
+Is the controlled transformation materially better
+than an LLM + prompt + existing tools?
+```
 
-## What this project demonstrates
+Without those answers, a new infrastructure or AI epic would have increased sunk cost, not proved value.
 
-This project demonstrates the ability to:
+## Screenshots and demo
 
-* ship a local-first publishing engine and a serverless AWS SaaS contour as one product;
-* meter AI as a bounded system (jobs, credits, versioned prompts) rather than an unbounded chat;
-* reverse a workspace hypothesis when it competes with the user's existing document home;
-* design the next architecture (Compiler, Harness, Artifact Contract) without presenting it as already deployed.
+Recommended final set:
+
+* `editor_main.png` — the main interface;
+* `mermaid_document.png` — Markdown, an architecture diagram, and professional rendering;
+* `transformation_before_after.png` — raw input versus the AI-transformed artifact;
+* `admin_history.png` — transformation history and the control plane;
+* if one exists — a short end-to-end GIF: source, transform, render, PDF.
+
+Architecture diagrams stay docs-as-code in [Architecture and integrations](06-architecture-and-integrations.md).
+
+## What the project demonstrates
+
+DocCompile demonstrates the ability to:
+
+* go from a problem and requirements to a working deployed system;
+* combine a local-first frontend and a serverless SaaS backend;
+* design identity, authorization, AI jobs, billing, runtime configuration, privacy, and cost controls;
+* record architectural decisions with explicit trade-offs and conditions for revisiting them;
+* use an LLM as a controlled component of the system, rather than treat the model as the system;
+* design the next architectural step and deliberately not implement it without confirmed value;
+* stop further investment after a competitive check instead of continuing because of sunk cost.
+
+## Unfreeze criterion
+
+The project does not return to active development because of a new idea or an interesting technology.
+
+Unfreezing is justified only by an external signal:
+
+> a specific user or organization has a repeated problem, existing tools do not cover it, and there is an observable willingness to pay for controlled document transformation / compilation.
+
+Until that signal, the project is a finished portfolio case.

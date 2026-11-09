@@ -1,3 +1,5 @@
-## Architecture Decision Records
+# Architecture Decision Records
 
-ADR-style decisions were prepared as part of architecture documentation (see [Role and Responsibilities](../04-role-and-responsibilities.md) and [Key Decisions](../08-decisions-trade-offs-and-risks.md#key-decisions)).
+The records have moved to the [decision catalog](../decisions/index.md).
+
+DocCompile had no published standalone identifiers before this split. ADR-001–ADR-010 and PDR-001 are assigned by the catalog. The mapping from the former sections of the consolidated document is there as well.

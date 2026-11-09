@@ -1,54 +1,54 @@
-# System Model
+# System model
 
-## Domain Model
+## Domain model
 
-The implemented domain is a local-first publisher plus a serverless AI transformation contour. Future Compiler / Harness concepts are listed separately and are not part of the current data model.
+The implemented domain is a local-first Markdown editor plus a serverless contour for authentication and AI transformations. Future Compiler / Harness concepts are listed separately and are not part of the current data model.
 
 ### Implemented concepts
 
 | Concept | Meaning |
 |---|---|
 | User | Authenticated identity from Cognito |
-| Role | USER, ADMIN, SUPER_ADMIN |
-| Compiler | Named transformation type (historically "Template") for a class of artifact |
+| Role | USER, ADMIN, SUPER_ADMIN. Stored on the DynamoDB profile, not in the Cognito token |
+| Compiler | Named transformation type (historically "Template") for an artifact class |
 | Compiler version | Runnable revision of a Compiler / prompt configuration |
-| Output template | Presentation structure for an artifact; currently less separated from Compiler logic than the target model |
+| Output template | Presentation structure of the artifact; currently less separated from Compiler logic than in the target model |
 | Compile run / transformation job | Asynchronous server-side AI job with status, cost, and result handling |
-| Artifact | Generated Markdown / document output of a run |
-| Credit account | Per-user balance for compute-heavy operations |
-| Credit ledger entry | Attributable debit / credit of usage |
-| Runtime configuration | Server-side settings that can change without redeploy |
+| Artifact | Generated Markdown / document result of a transformation |
+| Credit account | User balance for compute-heavy operations |
+| Credit ledger entry | Attributable debit or credit of usage |
+| Runtime configuration | Server-side settings that can change without a deploy |
 | Prompt definition / prompt version | Versioned AI behavior with publish / rollback |
-| Audit event | Trace of sensitive admin and transformation actions |
+| Audit event | Trace of sensitive administrative actions and transformations |
 
-Exact table names and attributes are omitted in the public pack.
+Exact table names and attributes are omitted from the public pack.
 
-### Target / planned concepts
+### Concepts explored for the next architecture and not implemented
 
 These must not be read as implemented entities:
 
 | Concept | Meaning |
 |---|---|
-| Artifact Contract | Objective success definition for a Compiler: parse, schema, evidence, layout constraints |
-| Fact | Canonical extracted claim with status (asserted / uncertain / conflicting / unknown) |
-| Evidence | Provenance pointer from a Fact back to source material |
+| Artifact Contract | An objective definition of success for a Compiler: parse, schema, evidence, layout constraints |
+| Fact | A canonical extracted claim with a status (asserted / uncertain / conflicting / unknown) |
+| Evidence | A provenance pointer from a Fact back to the source material |
 | Situation | Orchestration of several Compilers around one user goal |
-| Artifact pack | Set of related artifacts that must stay consistent |
-| Patch Compile | Brownfield update of an existing artifact instead of full regeneration |
+| Artifact pack | A set of related artifacts that must stay consistent |
+| Patch Compile | A brownfield update of an existing artifact instead of full regeneration |
 
 ## Context diagram
 
 ```mermaid
     C4Context
-    title System Context for DocCompile
+    title DocCompile system context
 
-    Person(author, "Author")
-    Person(admin, "Admin")
+    Person(author, "User")
+    Person(admin, "Administrator")
 
-    System(dc, "DocCompile", "Local-first publisher and AI compilation service")
+    System(dc, "DocCompile", "Local-first Markdown editor and AI transformation service")
 
     System_Ext(llm, "LLM provider", "Replaceable generation API")
-    System_Ext(paddle, "Paddle", "Merchant of Record billing")
+    System_Ext(paddle, "Paddle", "Merchant-of-record billing")
     System_Ext(idp, "Amazon Cognito", "Identity")
 
     Rel(author, dc, "Renders locally; requests compilation")
@@ -58,7 +58,7 @@ These must not be read as implemented entities:
     Rel(dc, paddle, "Checkout and webhooks")
 ```
 
-## Data Model
+## Data model
 
 ### High-level implemented model
 
@@ -142,103 +142,69 @@ erDiagram
     }
 ```
 
-`publication_state` (PUBLIC / INTERNAL / DISABLED) is a target Compiler lifecycle. If the product repository does not yet persist it, treat it as planned.
+## Core modeling idea
 
-### Target fact model (not implemented)
+The center of gravity of the implementation is the **transformation job**: an explicit, metered, asynchronous compilation request. Local documents are not the system's source of truth in the cloud. They stay with the user until a job is requested.
 
-```text
-Fact
-├── id
-├── concept
-├── value
-├── status: asserted | uncertain | conflicting | unknown
-├── evidence[]
-├── source
-└── provenance
-```
-
-Example domain facts (planned): RequirementFact, BusinessRuleFact, ConstraintFact, NfrFact, EndpointFact, EmploymentFact, SkillFact.
-
-## Key model idea
-
-The implemented center of gravity is the **transformation job**: an explicit, metered, asynchronous compilation request. Local documents are not the system's source of truth in the cloud; they remain with the user until a job is requested.
-
-The target center of gravity is the **Compiler contract**: input contract, fact schema, artifact contract, validators, repair strategies, and quality metrics. Adding a Compiler should not require changing Harness orchestration.
+The explored next center of gravity is the **Compiler contract**: an input contract, a fact schema, an artifact contract, validators, repair strategies, and quality metrics. Adding a Compiler was not supposed to require a change to Harness orchestration. That Harness was not built. See [ADR-009](decisions/ADR-009-harness.md).
 
 ## Compiler concept
 
-A Compiler is not merely a Markdown skeleton. It is a transformation contract for a specific class of professional artifact:
+A Compiler is the transformation contract for a specific class of professional artifact:
 
-```text
 Compiler
-├── Input Contract
-├── Fact Schema
-├── Artifact Contract
-├── Evidence / Grounding Rules
-├── Output Template
-├── Validators
-├── Repair Strategies
-├── Presentation Constraints
-└── Quality Metrics
-```
 
-Architectural principle (target):
+- Input Contract
+- Fact Schema
+- Artifact Contract
+- Evidence / Grounding Rules
+- Output Template
+- Validators
+- Repair Strategies
+- Presentation Constraints
+- Quality Metrics
 
-```text
-Artifact Contract
-=
-Compiler Invariants
-+ Output Template
-+ User Options
-+ Organization Rules
-```
+Architectural principle, explored and not implemented: Artifact Contract = Compiler Invariants + Output Template + User Options + Organization Rules.
 
-A custom template may change artifact structure but must not weaken Compiler guarantees.
+Examples of current or planned Compilers: ADR; Requirements Specification; Resume / CV; System Design; API Contract; Meeting Summary; Proposal; Executive Summary. The code-owned public templates at `c67b4a7` are ADR, requirements, system design, and CV. The others in that list are not implemented transformations.
 
-Examples of current / planned Compilers: ADR; Requirements Specification; Resume / CV; API Contract; System Design; Meeting Summary; Proposal; Executive Summary. Only the first group is claimed as working transformations today.
+A user template may change the artifact structure. It must not weaken the Compiler guarantees. That rule is a target. The current templates are code-owned.
 
 ## API contracts
 
-Endpoint names in the public pack are illustrative. The backend exposes a REST/JSON API for identity-gated SaaS operations. Local rendering does not go through this API.
+Endpoint names in the public pack are illustrative. The backend provides a REST/JSON API for SaaS operations closed by authentication. Local rendering does not go through this API.
 
 Capability groups:
 
-* authentication against Cognito;
-* transformation job submit / status / result;
-* credit balance and ledger;
-* admin runtime configuration and prompt versions;
+* authentication through Cognito;
+* submit / status / result of a transformation job;
+* credit balance and the transaction journal;
+* administrative runtime configuration and prompt versions;
 * billing webhooks from Paddle.
 
 Security layers:
 
-* JWT from Cognito on authenticated routes;
-* role checks for ADMIN / SUPER_ADMIN operations;
-* secrets and provider keys stay server-side;
-* webhook routes verify Paddle signatures;
-* job results are restricted to the owning user except for admin observability.
+* a Cognito JWT on authenticated routes;
+* role checks for ADMIN / SUPER_ADMIN operations, read again from DynamoDB;
+* LLM provider secrets and keys stay on the server;
+* webhook routes check Paddle signatures;
+* job results are available to the owner and, within administrative observability, to an administrator.
 
 ### Transformation job lifecycle (implemented direction)
 
-```text
-submit
--> queued / running
--> succeeded | failed
--> result available to owner
-```
+Submit → Scheduled / Processing → Success | Failure → Result available to the owner
 
-Status names may differ in code. The invariant is: a job is attributable, metered, and inspectable; it is not a free-form chat session.
+Status names in code may differ. The invariant: a job is attributable, metered, and inspectable.
 
-### Error handling pattern
+### Error-handling pattern
 
-Typical statuses:
+Typical client and server statuses:
 
-```text
-200 OK                  successful read
-202 Accepted            job accepted
-400 Bad Request         invalid input
-401 Unauthorized        missing or invalid identity
-403 Forbidden           authenticated but not allowed
-404 Not Found           resource missing or not visible
-409 Conflict            state conflict
-429 Too Many Requests   rate or credit limit
-```
+- 200 OK — successful read
+- 202 Accepted — job accepted
+- 400 Bad Request — invalid input
+- 401 Unauthorized — identity missing or invalid
+- 403 Forbidden — authenticated, but not allowed
+- 404 Not Found — resource missing or not visible
+- 409 Conflict — state conflict
+- 429 Too Many Requests — rate or credit limit

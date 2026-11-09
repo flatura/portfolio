@@ -1,38 +1,42 @@
-# Role and Responsibilities
+# Role and responsibilities
 
-## My Role
+## My role
 
-The project is founder-led and end-to-end. I own the product hypothesis, the architecture, and the implementation.
+The project is founder-led, end to end. I own the product hypothesis, the architecture, and the implementation.
 
-Work included:
+The work included:
 
-* product discovery and positioning, including the pivot from docs-as-code publisher and workspace ideas to a processing-layer / Compiler platform;
-* requirements definition and constraints (local-first, credits, no proprietary document store as the core);
-* solution architecture and system analysis: domain model, job lifecycle, identity, billing, and AI transformation boundaries;
-* UX and product workflow design for local rendering versus explicit server-side compilation;
-* AWS architecture: CloudFront / private S3, API Gateway, Lambda, DynamoDB, Cognito, and related serverless services;
-* Terraform infrastructure and GitHub Actions CI/CD with OIDC;
-* authentication and authorization design (Cognito; USER / ADMIN / SUPER_ADMIN);
-* billing and credit architecture (Paddle as merchant of record; credits as compute metering);
-* AI transformation architecture, prompt / contract design, and runtime versioning;
-* observability and quality strategy (transformation history, admin control plane, target Compiler Health);
+* product discovery and positioning, including the turn from a docs-as-code publisher and a workspace toward a processing-layer / Compiler platform;
+* requirements and constraints (client by default, credits, no proprietary document store as the core);
+* solution architecture and system analysis: the domain model, the job lifecycle, identity, billing, and the boundary of an AI transformation;
+* UX and the product workflow for local rendering versus an explicit server compilation;
+* AWS architecture: CloudFront / private S3, API Gateway, Lambda, DynamoDB, Cognito, and the related serverless services;
+* authentication and authorization design (RBAC);
+* billing and credit architecture (Paddle as the layer in front of the customer; credits as compute metering);
+* AI transformation architecture, prompt and contract design, and runtime versioning;
+* observability and quality strategy (transformation history, the shape of the admin UI);
 * privacy and cost trade-offs;
-* implementation, debugging, dogfooding, and roadmap prioritization.
+* AI-assisted implementation, debugging, and roadmap prioritization;
+* the competitive re-evaluation and the decision to stop further investment.
 
-AI assistants were used as a development accelerator for routine implementation. Architectural decisions, product direction, data boundaries, access model, review, and deployment remained under my control.
+## Use of AI
 
-## AI Usage
+LLMs were used to speed up routine implementation, generate boilerplate, and iterate quickly. They were not treated as the authors or the owners of the system.
 
-LLMs were used to accelerate routine implementation, generate boilerplate, and iterate quickly. They were not treated as authors or owners of the system.
+What stayed under manual control:
 
-Kept under manual control:
-
-* requirements interpretation and product positioning;
+* interpretation of requirements and product positioning;
 * domain modeling;
-* architecture decisions;
+* architectural decisions;
 * privacy and cost boundaries;
-* access model;
-* prompt / contract design;
+* the access model;
+* prompt and contract design;
 * code review and debugging;
 * deployment decisions;
 * technical documentation.
+
+## Final responsibility
+
+The same ownership principle applied to the project as to the architecture: responsibility included not only the ability to build the system, but the decision not to keep complicating it without confirmed demand.
+
+In the portfolio, DocCompile therefore shows delivery and the stop decision: separating a technically interesting evolution from an economically justified one. The record is [PDR-001](decisions/PDR-001-product-freeze.md).

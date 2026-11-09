@@ -1,6 +1,10 @@
 # Overview
 
-DocCompile is a professional artifact compilation platform in progress. It started as a docs-as-code publisher and is evolving toward a processing layer that compiles messy source material into professional artifacts.
+DocCompile is a client-side Markdown compiler with Mermaid diagrams, images, and AI transformations.
+
+For me this is a finished product and architecture experiment. Active development is frozen after a competitive check: the renderer and editor layer was already covered by mature free tools, and the paid value of AI compilation as a standalone differentiator was not confirmed by the market.
+
+The project is kept as an architectural case carried through to a deployed AWS contour. It shows the path from the product hypothesis and requirements to infrastructure, identity and roles, AI jobs, runtime configuration, cost control, billing, and the decision to stop further investment.
 
 The original product formula:
 
@@ -13,38 +17,37 @@ Markdown
 -> PDF
 ```
 
-The current product formula:
+The later product hypothesis:
 
-> Source in. Contract satisfied. Artifact out.
+> "Raw material in. Contract satisfied. Artifact out."
 
-The longer formulation: compile messy source material into professional artifacts that satisfy explicit contracts, remain grounded in evidence, and stay consistent across every output.
-
-DocCompile should not compete for the place where documents live. It should compete for the moment where messy source material becomes a correct professional artifact.
+That hypothesis led to the design of a Compiler / Transformation Harness. That layer stayed an architectural direction and was not implemented.
 
 ## Product evolution
 
 1. **Docs-as-code publisher.** Portable Markdown, diagrams-as-code, professional themes, and PDF export, rendered locally in the browser.
-2. **SaaS contour.** Authentication, admin control plane, credits, billing, and server-side AI transformations on AWS.
-3. **Strategic pivot.** Deprioritize proprietary cloud workspace / document storage. Own the transformation, not the document.
-4. **Target Compiler platform.** A Compiler is a transformation contract. A universal Harness executes that contract without per-artifact hardcoded orchestration.
+2. **SaaS contour.** Authentication, admin, credits, billing, and server-side AI transformations on DeepSeek.
+3. **Processing layer.** A move away from a proprietary workspace toward "own the transformation, not the document": take raw material, transform it, and return an artifact.
+4. **Compiler / Harness.** The Harness was planned as the next architectural step and was not implemented.
+5. **A deeper market check and the freeze.** The market check showed that a large part of the renderer and editor value is already available in mature free tools, and the paid value of the AI transformation was not proved. Further feature development stopped.
 
-## Implemented vs target
+## Built and explored
 
-### Implemented
+### Built
 
-The working system includes a local-first Markdown renderer with Mermaid, architecture icons, themes, images, print layout, and PDF export; an AWS-deployed SPA and serverless backend; Cognito identity and an admin control plane; runtime / versioned prompts; credit-metered AI transformations; and a commercial contour around Paddle.
+The working system includes a local-first Markdown renderer with Mermaid, architecture icons (including AWS logos), themes, images, print layout, and PDF export; an SPA and a serverless backend deployed on AWS; account management through Cognito and an admin UI; versioned prompts; credit-metered AI transformations; and a commercial contour around Paddle.
 
-Working AI transformations currently exist for at least ADR, requirements (FR/NFR, business rules, constraints), and Resume / CV. The exact Compiler list, publication lifecycle, and billing mode (Live vs sandbox) should be confirmed against the product repository.
+Working AI transformations exist for ADR, requirements (FR/NFR, business rules, constraints), System Design, and Resume / CV. In code, Compiler identity is still the template id.
 
-### Target / planned
+### Explored / not built
 
-The next architecture is a universal Transformation Harness driven by Artifact Contracts, evidence / canonical facts, customizable output templates, Situations (multi-artifact packs), and later Patch Compile. These are not presented here as deployed behavior.
+The next architecture was designed and not built: a universal transformation harness, a managed bank of contracts for those transformations, evidence and canonical facts, configurable artifact templates, and packs of several artifacts.
 
 ## Conceptual flow
 
 ```mermaid
 flowchart TB
-    src["Messy source"]
+    src["Raw source"]
     compiler["Compiler"]
     engine["Transformation engine"]
     validate["Validation / repair"]
@@ -58,7 +61,7 @@ flowchart TB
     artifact --> sinks
 ```
 
-Validation, repair, Git-native sinks, and contract-driven compilation are the target Harness path. The implemented path today is local rendering plus per-transformation AI jobs.
+Validation, repair, Git-native sinks, and compilation against a contract are the target Harness path. The path implemented today is local rendering plus one to three AI requests per transformation.
 
 ## Main actors
 
@@ -68,24 +71,24 @@ Validation, repair, Git-native sinks, and contract-driven compilation are the ta
 | Admin / Super Admin | Runtime configuration, prompt versions, transformation observability, Compiler publication |
 | Compiler | Transformation contract for one class of professional artifact |
 | Harness | Target generic orchestration that executes a Compiler contract |
-| LLM provider | Replaceable model implementation, not the product moat |
+| LLM provider | A replaceable model implementation, not the product moat |
 
 ## Major capabilities
 
 | Capability | Status |
 |---|---|
-| GFM / Markdown rendering | Implemented |
-| Mermaid and architecture icons | Implemented |
+| Markdown rendering | Implemented |
+| Mermaid, architecture icons, AWS logos | Implemented |
 | Professional themes, print layout, PDF | Implemented |
-| Local-first rendering; content stays in the browser by default | Implemented |
+| Local-first rendering; content stays in the browser by default | Implemented, with the extra requests recorded in [ADR-002](decisions/ADR-002-client-side-rendering.md) |
 | Cognito authentication and RBAC | Implemented |
 | Runtime / versioned prompts | Implemented |
 | Credit-metered AI transformations | Implemented |
-| Paddle billing contour | Implemented; Live vs sandbox to be confirmed |
-| Transformation history / admin observability | Implemented; depth to be confirmed |
-| Universal Harness / Artifact Contract | Target |
-| Evidence / Canonical Fact Model | Target |
-| Situations and Patch Compile | Target |
+| Paddle billing contour | Implemented in code; a live charge was not confirmed in this review |
+| Transformation history / admin observability | Implemented |
+| Universal harness / transformation contracts | Target |
+| Agent loop for transformations | Target |
+| Compiling a pack of artifacts from one raw source (a transcript or Markdown) | Target |
 
 ## Technology stack
 
@@ -96,9 +99,19 @@ Validation, repair, Git-native sinks, and contract-driven compilation are the ta
 | API | API Gateway + Lambda | Authenticated server-side operations |
 | State | DynamoDB | Jobs, credits, runtime config, prompts |
 | Identity | Amazon Cognito | Registration, authentication, roles |
-| Infra | Terraform | Reproducible AWS environment |
-| CI/CD | GitHub Actions + OIDC | Deploy without long-lived cloud credentials |
-| Intelligence | External LLM API | Replaceable generation component |
-| Billing | Paddle | Merchant-of-Record payments |
+| Infrastructure | Terraform | Reproducible AWS environment |
+| CI/CD | GitHub Actions + OIDC | Deploy |
+| AI | External OpenAI-compatible LLM API | Replaceable generation component |
+| Billing | Paddle | Payments as merchant of record |
 
-SQS, WebSocket result notification, Step Functions, and ECS Fargate appear in the architecture direction; only currently deployed services should be treated as implemented.
+SQS and WebSocket result notification are part of the deployed contour. Step Functions and ECS Fargate are not described in Terraform and remain a direction stopped together with the Harness.
+
+## Project outcome
+
+The architectural result is sufficient for the portfolio. Further development does not continue in order to match feature lists.
+
+The key conclusion:
+
+> Sound architecture does not compensate for weak product differentiation. When implementation cost falls sharply, the scarce resource is no longer code. It is a discovery milestone: evidence of pain, willingness to switch, willingness to pay, and willingness to use the product again.
+
+The project can be unfrozen only on an external demand signal: a real user or a B2B scenario for which existing tools are insufficient, and which will pay for a controlled transformation rather than for another advanced Markdown editor.

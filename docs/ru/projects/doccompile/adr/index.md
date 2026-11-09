@@ -1,3 +1,5 @@
-## Architecture Decision Records
+# Architecture Decision Records
 
-ADR-style решения подготовлены в рамках архитектурной документации (см. [Роль и обязанности](../04-role-and-responsibilities.md) и [Ключевые решения](../08-decisions-trade-offs-and-risks.md#_2)).
+Записи перенесены в [каталог решений](../decisions/index.md).
+
+Отдельных опубликованных идентификаторов у DocCompile до этого разделения не было. Номера ADR-001–ADR-010 и PDR-001 назначены каталогом. Соответствие прежним разделам сводного документа тоже находится там.

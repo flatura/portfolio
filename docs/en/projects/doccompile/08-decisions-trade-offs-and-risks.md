@@ -1,337 +1,87 @@
-# Decisions, Trade-offs, and Risks
+# Decisions, trade-offs, and risks
 
-## Key Decisions
+Full records, statuses, and the old numbering map are in the [decision catalog](decisions/index.md). The text below is what this page renders.
 
-### Markdown as the portable source of truth
+### ADR-001. Markdown as the portable source of truth
 
-LLM and technical output is already Markdown. The product keeps Markdown, Mermaid, icons, and conventional assets instead of a proprietary editor format. Compatibility with Git, VS Code / Cursor, MkDocs, and ordinary Markdown tooling is a product requirement, not an export afterthought.
+LLMs and engineers already produce text as Markdown. The working document stays GFM, Mermaid, icons, YAML front matter, and ordinary image links. A proprietary editor format is not introduced.
 
-### Client-side-first rendering
+[ADR-001](decisions/ADR-001-markdown-source.md)
 
-Professional drafts stay in the browser for render, theme, Mermaid, local assets, and PDF. Server-side processing is an explicit compile action, not the default path.
+### ADR-002. Client-side rendering
 
-### Terraform-managed AWS infrastructure
+Sensitive data stays in the browser. Theme, Mermaid, assets, and PDF export run on the client. Server processing is an explicit user action.
 
-A single-person operation needs a rebuildable environment. Production AWS is expressed in Terraform, deployed through GitHub Actions with OIDC.
+[ADR-002](decisions/ADR-002-client-side-rendering.md)
 
-### Cognito for authentication
+### ADR-003. Serverless execution model
 
-Managed identity for SaaS instead of a custom JWT stack. Roles (USER / ADMIN / SUPER_ADMIN) sit on top of Cognito identity.
+Local publishing does not need an always-on backend. Server operations start on request: API Gateway, Lambda, and a queue. EC2 and always-on containers are not part of the current contour.
 
-### Credits as compute metering
+[ADR-003](decisions/ADR-003-serverless.md)
 
-Variable-cost AI is the monetization unit. Local rendering is not degraded to force payment. Credits bound cost per user and per job.
+### ADR-004. AWS as the cloud provider
 
-### Runtime / versioned prompts
+The static application and the server operations sit with one cloud provider. AWS was chosen. Another single provider was acceptable, and no requirement to move was recorded. A multi-cloud layout is not required.
 
-AI behavior must change independently of application deploys. Prompts and related configuration live in DynamoDB-backed runtime configuration with publish / rollback.
+[ADR-004](decisions/ADR-004-aws.md)
 
-### Universal Harness vs per-Compiler logic (target)
+### ADR-005. Terraform for infrastructure changes
 
-Current transformations are per-artifact implementations. The target is generic orchestration that executes a Compiler contract. Adding a Compiler should not require changing Harness core logic.
+Production AWS is reproduced from Git and reviewed before it is applied. The tool is Terraform. The cloud provider is AWS. Resources are described by the `hashicorp/aws` provider. Choosing Terraform does not move those resources to another cloud.
 
-### Processing layer vs Cloud Workspace (strategic pivot)
+[ADR-005](decisions/ADR-005-terraform.md)
 
-Proprietary document storage and workspace features are deprioritized. DocCompile owns compilation, not the place where documents live.
+### ADR-006. Cognito for authentication
 
-See also [Architecture Decision Records](adr/index.md).
+Registration and session are not built as a separate identity platform. Cognito issues them. The roles USER, ADMIN, and SUPER_ADMIN are stored in DynamoDB and checked again on the server. The local editor works without sign-in.
 
-## Architectural Trade-offs
+[ADR-006](decisions/ADR-006-cognito.md)
 
-### 1. Markdown as the portable source of truth
+### ADR-007. Credits as compute metering
 
-#### Context
+A model call has a variable cost. Credits bound AI operations and attribute the charge to a user and a job. Local rendering and PDF do not require credits and are not degraded to push payment.
 
-LLMs and engineers already produce Markdown. A proprietary canvas would capture lock-in and break Git-native workflows.
+[ADR-007](decisions/ADR-007-credits.md)
 
-#### Decision
+### ADR-008. Versioned runtime prompts
 
-Keep GFM / Markdown, Mermaid, Iconify-compatible icons, YAML front matter, and conventional asset links as the working representation.
+Transformation quality changes more often than the application. Prompts live in DynamoDB. Publish and rollback do not require a deploy of the SPA or Lambda.
 
-#### Rejected alternatives
+[ADR-008](decisions/ADR-008-runtime-prompts.md)
 
-WYSIWYG Word-like format; Notion-style blocks as the source of truth.
+### ADR-009. Universal Harness
 
-#### Rationale
+A new artifact class should not require its own orchestration. The target Harness executes a Compiler contract. For a bounded stage graph, Step Functions were preferred to an agent graph. That layer was not built: one worker runs, with a separate prompt per type.
 
-Portable standards lower switching cost, match the author's existing tools, and keep diagrams-as-code in the same file as the text.
+[ADR-009](decisions/ADR-009-harness.md)
 
-#### Trade-offs
+### ADR-010. Processing layer instead of a cloud workspace
 
-* Print/PDF fidelity is harder than in InDesign or Word.
-* Users who want a block editor may bounce.
-* Mermaid and pagination edge cases become product work.
+The product does not compete for the place where the document lives. It owns the transformation. There is no proprietary document store. Git and CLI sinks are not implemented.
 
-#### Compensating measures
+[ADR-010](decisions/ADR-010-processing-layer.md)
 
-* Pagination hardening and professional themes on the client.
-* Isolate a broken diagram from the rest of the document.
-* Later LaTeX as an option, not a required source format.
+### PDR-001. Freeze further investment
 
-#### Review trigger
+The editor and renderer are already covered by mature free tools. Willingness to pay for a controlled AI transformation was not confirmed. Further feature development stopped. This decision does not turn off the service that is already deployed.
 
-A paying segment that cannot accept Markdown as source; or print constraints that cannot be met in the browser.
-
----
-
-### 2. Client-side-first rendering instead of a server-side editor
-
-#### Context
-
-Drafts include unpublished architecture, requirements, and personal career data. A mandatory upload-to-preview path would fight the privacy position and raise baseline cost.
-
-#### Decision
-
-The browser renders and exports locally. The server is used when the user requests compilation, billing, or admin operations.
-
-#### Rejected alternatives
-
-Server-side rendering pipeline as the only path; storing every document in a cloud workspace to enable preview.
-
-#### Rationale
-
-Privacy by default, low idle cost, and no document database as a prerequisite for publishing.
-
-#### Trade-offs
-
-* Server-side capabilities require an explicit upload / compile.
-* Browser CPU and print CSS become first-class constraints.
-* Cross-device document sync is not a platform feature.
-
-#### Compensating measures
-
-* Clear UI boundary between local export and AI compile.
-* Credits and identity only on the server path.
-* Target Git / CLI sinks instead of a proprietary store.
-
-#### Review trigger
-
-Need for server-side Chromium pagination at a quality the browser cannot meet; then a bounded Fargate worker, not a default editor backend.
-
----
-
-### 3. Terraform-managed AWS instead of console or CDK
-
-#### Context
-
-Founder-led operations need a reproducible environment and cheap disaster recovery of infrastructure, not a unique snowflake account.
-
-#### Decision
-
-AWS production topology is Terraform.
-
-#### Rejected alternatives
-
-Click-ops console; AWS CDK; Pulumi.
-
-#### Rationale
-
-Declarative infra matches the rest of the docs-as-code posture. Terraform is sufficient for this serverless topology.
-
-#### Trade-offs
-
-* Terraform state and blast-radius discipline are operational duties.
-* CDK might map more naturally to some AWS APIs.
-* Drift still has to be watched.
-
-#### Compensating measures
-
-* GitHub Actions apply with OIDC.
-* Least-privilege IAM in the same codebase.
-* No long-lived deploy keys in CI.
-
-#### Review trigger
-
-Team growth that needs a different IaC standard; or AWS features that Terraform cannot express cleanly.
-
----
-
-### 4. Cognito for authentication
-
-#### Context
-
-SaaS needs registration, session, and roles without building a custom identity platform.
-
-#### Decision
-
-Amazon Cognito as the identity provider for authenticated routes.
-
-#### Rejected alternatives
-
-Auth0; custom JWT issuance; Firebase Auth.
-
-#### Rationale
-
-Stays inside the AWS account, integrates with API Gateway authorizers, and avoids another vendor for a small product.
-
-#### Trade-offs
-
-* Cognito UX and quota limits are AWS's.
-* Hosted UI constraints versus a fully custom login.
-* Multi-region identity is not free.
-
-#### Compensating measures
-
-* RBAC enforced again in the backend, not only in the token.
-* Local features remain usable without sign-in.
-
-#### Review trigger
-
-Identity requirements Cognito cannot meet (enterprise IdP complexity, specific compliance packaging) at a price that justifies Auth0 or a dedicated IdP.
-
----
-
-### 5. Credits as compute metering
-
-#### Context
-
-LLM calls have variable cost. Charging for PDF export would tax the free local foundation and invite a worse product.
-
-#### Decision
-
-Credits meter AI / compute-heavy operations. Local creation and publishing stay capable without credits.
-
-#### Rejected alternatives
-
-Subscription-only with unlimited AI; per-PDF pricing; hiding rendering quality behind a paywall.
-
-#### Rationale
-
-Aligns price with actual provider cost. Preserves the publishing last mile as a trustworthy free/local path.
-
-#### Trade-offs
-
-* Credit UX is harder than a flat subscription.
-* Users may under-use AI if packs are confusing.
-* Does not by itself prevent quality problems.
-
-#### Compensating measures
-
-* Job-level cost accounting.
-* Rate limits and failure timeouts.
-* Paddle as merchant of record so tax/payment machinery is not built in-house.
-
-#### Review trigger
-
-A segment that only wants simple subscription AI; or provider pricing that makes packs unexplainable.
-
----
-
-### 6. Runtime / versioned prompts instead of hardcoded AI behavior
-
-#### Context
-
-Compilation quality will change weekly. Redeploying the SPA or Lambdas to tweak a prompt is the wrong release coupling.
-
-#### Decision
-
-Prompts and related runtime configuration are versioned server-side, with publish and rollback.
-
-#### Rejected alternatives
-
-Prompts hardcoded in application builds; one global unversioned prompt blob.
-
-#### Rationale
-
-Separates model behavior releases from application releases. Enables INTERNAL testing before PUBLIC.
-
-#### Trade-offs
-
-* Runtime config becomes a production surface that needs access control.
-* Prompt/code skew if the application cannot execute an old contract.
-* Operators can ship a bad prompt quickly.
-
-#### Compensating measures
-
-* ADMIN / SUPER_ADMIN only.
-* Rollback path.
-* Target INTERNAL -> PUBLIC Compiler lifecycle.
-
-#### Review trigger
-
-Compiler contracts become code-defined artifacts whose prompts are only parameters; then config and contract versioning must stay aligned.
-
----
-
-### 7. Universal Harness vs per-Compiler workflow logic (target)
-
-#### Context
-
-Working transformations exist as per-type implementations. That does not scale to many Compilers, Situations, or Patch Compile.
-
-#### Decision
-
-Evolve toward a generic Harness that executes Compiler-supplied contracts. Prefer Step Functions for bounded multi-stage orchestration over an autonomous agent graph.
-
-#### Rejected alternatives
-
-Keep per-Compiler hardcoded orchestration indefinitely; LangGraph-style agent routing as the default.
-
-#### Rationale
-
-The planned Harness is bounded, deterministic-first orchestration with optional semantic checks. An agent framework is optional only if routing becomes genuinely model-driven.
-
-#### Trade-offs
-
-* Migration cost from current per-type jobs.
-* Step Functions operational complexity.
-* Risk of building a framework before 2–3 Compilers are actually good.
-
-#### Compensating measures
-
-* Start with a small set of reference Compilers.
-* Deterministic checks where possible; explicit failure instead of invented output.
-* LangGraph remains a later option, not the current target core.
-
-#### Review trigger
-
-Routing becomes open-ended and model-driven; or Step Functions prove a poor fit for the stage graph.
-
----
-
-### 8. Processing layer vs Cloud Workspace
-
-#### Context
-
-The earlier expansion path was proprietary cloud storage, workspace, and a broader editor. That competes with tools users already have.
-
-#### Decision
-
-Deprioritize proprietary document storage. Own the transformation. Persist to local files, downloads, Git, CLI, and later APIs.
-
-#### Rejected alternatives
-
-Full Notion-like workspace as the product center.
-
-#### Rationale
-
-Lower switching cost, better fit for technical workflows, and a cleaner privacy story.
-
-#### Trade-offs
-
-* No default cross-device document cloud.
-* Harder to show "all your docs in DocCompile".
-* Integrations become more important than an internal file tree.
-
-#### Compensating measures
-
-* Strong local/Git-native direction on the roadmap.
-* Compile as an explicit, valuable moment rather than a place to live.
-
-#### Review trigger
-
-A B2B buyer that will not adopt without a hosted workspace; then a workspace would be an integration, not the core Compiler engine.
+[PDR-001](decisions/PDR-001-product-freeze.md)
 
 ## Risks
 
-| Risk | Why it matters | Mitigation |
-|---|---|---|
-| Transformation quality may not beat a good LLM prompt by enough | Users will not pay for a thin wrapper | Reference-quality Compilers first; contracts and validators, not prompt theatre |
-| Semantic validation becomes validation theatre | False trust | Separate deterministic checks from probabilistic ones; never claim "AI verified" |
-| Compiler-specific domain work scales poorly | Founder bandwidth | Small Compiler set; Harness invariants; INTERNAL -> PUBLIC |
-| Multi-artifact Situations drift | Contradictory packs | Canonical facts and cross-artifact checks (target) |
-| Patch Compile is hard | Brownfield is the real job | Treat as later epoch; depends on identity, facts, contracts, diffs |
-| Cold start for eval datasets | No Compiler Health | Dogfood, outcome signals, local edit-distance buckets |
-| Provider behavior and pricing change | Cost and quality shocks | Replaceable LLM; credits; versioned prompts |
-| Technical audience resists SaaS lock-in | Distribution | Local/Git-native path; Markdown remains portable |
-| Distribution | Product risk independent of architecture | Dogfooding, narrow Compilers, clear demo artifacts |
+Mitigation status was checked against the product repository at commit `c67b4a7`. "Planned" means the mitigation is described and is not in the code.
+
+| Risk | Why it matters | Mitigation | Mitigation status |
+|---|---|---|---|
+| The transformation is not different enough from a good prompt | People do not pay for a thin wrapper over the model | A small set of types and a Markdown check on the output. An artifact contract as the definition of success was not built | Partially implemented. Four prompts and Markdown acceptance exist. The contract is planned and stopped by [PDR-001](decisions/PDR-001-product-freeze.md) |
+| A probabilistic check is presented as proof | The user trusts output that only looks checked | Separate a deterministic check from a probabilistic one. Do not mark output as "verified by AI" | Partially implemented. `completionHarness` accepts or rejects a turn's Markdown. There is no semantic check and no evidence model |
+| Per-type domain work does not fit one author | Each new artifact class is a new prompt and template | Keep the set small. A shared Harness and INTERNAL → PUBLIC publication | Partially implemented. A set of four types and PUBLIC / INTERNAL / DISABLED states exist. The Harness is not implemented |
+| Several artifacts of one situation diverge | The pack contradicts itself | Canonical facts and checks across artifacts | Planned. Not implemented |
+| Updating an existing artifact is harder than full generation | Brownfield work is the main job, not a green field | Defer Patch Compile until identity, facts, contracts, and diffs exist | Planned. Not implemented |
+| There is no data that shows compiler quality | A successful transformation cannot be told apart from one accepted after a large edit | Outcome signals and edit-distance buckets without the document text | Partially implemented. Anonymous telemetry and admin compiler health exist. That is not the full health-metric set from the original record |
+| Provider price or behavior changes | Unit cost and quality change | A replaceable model call, credits, and versioned prompts | Partially implemented. Credits and prompt versions exist. Infrastructure describes a DeepSeek secret. A provider change is a code boundary; a second provider is not described |
+| A technical audience will not accept locked-in documents | The user does not move a library into the product | Local Markdown and no proprietary store | Partially implemented. The local path exists. Git and CLI sinks are not implemented |
+| There is no channel through which the product is found | Architecture does not replace distribution | A narrow transformation set and explicit demo artifacts | Unverified. [PDR-001](decisions/PDR-001-product-freeze.md) records the lack of confirmed demand |
+
+The residual credit gap is described in [ADR-007](decisions/ADR-007-credits.md): the user's credit is returned if the worker dies after a successful provider response, and that provider call can remain unrecorded.

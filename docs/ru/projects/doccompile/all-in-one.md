@@ -5,16 +5,16 @@
 ## Содержание
 
 - [Краткое описание](#_2)
-- [Обзор](#_8)
-- [Контекст и проблема](#_17)
-- [Цели, требования и ограничения](#_21)
-- [Роль и обязанности](#_28)
-- [Модель системы](#_31)
-- [Архитектура и интеграции](#_42)
-- [Безопасность, качество и эксплуатация](#_46)
-- [Решения, компромиссы и риски](#_63)
-- [Дорожная карта и демонстрация](#_123)
-- [Architecture Decision Records](#architecture-decision-records)
+- [Обзор](#_10)
+- [Контекст и проблема](#_20)
+- [Цели, требования и ограничения](#_26)
+- [Роль и обязанности](#_33)
+- [Модель системы](#_37)
+- [Архитектура и интеграции](#_47)
+- [Безопасность, качество и эксплуатация](#_51)
+- [Решения, компромиссы и риски](#_67)
+- [Итог, заморозка и демонстрация](#_69)
+- [Каталог решений](#decision-catalog)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 {% include-markdown "./01-overview.md" heading-offset=1 %}
@@ -27,6 +27,6 @@
 {% include-markdown "./08-decisions-trade-offs-and-risks.md" heading-offset=1 %}
 {% include-markdown "./09-roadmap-and-demonstration.md" heading-offset=1 %}
 
-## Architecture Decision Records
+## Каталог решений {#decision-catalog}
 
-См. [Architecture Decision Records](adr/index.md).
+См. [каталог решений](decisions/index.md). Прежняя страница [adr/index.md](adr/index.md) только перенаправляет туда.

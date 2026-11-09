@@ -1,6 +1,6 @@
 # DocCompile - demo pack
 
-This page assembles sections relevant to demos and stakeholder presentations: overview, role, architecture, decisions, roadmap, and demonstration.
+This page assembles sections for demos and stakeholder presentations: overview, role, architecture, decisions, outcome, and demonstration.
 
 ## Contents
 
@@ -9,7 +9,7 @@ This page assembles sections relevant to demos and stakeholder presentations: ov
 - [Role and Responsibilities](#role-and-responsibilities)
 - [Architecture and Integrations](#architecture-and-integrations)
 - [Decisions, Trade-offs, and Risks](#decisions-trade-offs-and-risks)
-- [Roadmap and Demonstration](#roadmap-and-demonstration)
+- [Outcome, freeze, and demonstration](#outcome-freeze-and-demonstration)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 {% include-markdown "./01-overview.md" heading-offset=1 %}

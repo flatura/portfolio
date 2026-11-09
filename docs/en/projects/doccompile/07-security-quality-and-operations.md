@@ -1,102 +1,98 @@
-# Security, Quality, and Operations
+# Security, quality, and operations
 
-## Security and Access Model
+## Security and access model
 
-### Identity
+### Authentication
 
-Authenticated SaaS operations use Amazon Cognito. Local rendering and PDF export do not require identity.
+Authenticated SaaS operations use Amazon Cognito. Local rendering and PDF export do not require authentication.
 
-Claimed RBAC roles: USER, ADMIN, SUPER_ADMIN. Exact permission matrix should be confirmed against the product repository.
-
-### Backend authorization
-
-API Gateway and Lambda enforce identity on server-side routes. Admin runtime configuration, prompt publish / rollback, and cross-user observability are restricted to elevated roles. Provider API keys and billing secrets stay server-side.
+The RBAC roles are USER, ADMIN, and SUPER_ADMIN. They are stored in DynamoDB `User.roles` and checked again on the server. They are not claims in the Cognito token. See [ADR-006](decisions/ADR-006-cognito.md).
 
 ### Infrastructure
 
-* private S3 origin for the SPA, accessed through CloudFront OAC rather than a public website bucket;
-* least-privilege IAM for Terraform-managed roles;
-* GitHub OIDC for deploys (no long-lived deployment access keys in CI);
-* Paddle webhook signature verification before credit or entitlement changes;
-* abuse and cost controls around transformation jobs (credits, rate limits).
+* a private S3 origin for the SPA, reached through CloudFront OAC, not a public website bucket;
+* least-privilege IAM for roles managed by Terraform;
+* GitHub OIDC for deploys, with no long-lived deploy access keys in CI;
+* Paddle webhook signature verification before credits or entitlements change;
+* abuse and cost control around transformation jobs: credits and rate limits.
 
 ### Privacy
 
-Local-first renderer: Markdown, Mermaid, styling, local assets, and local PDF operations run in the browser. There is no mandatory upload for local document work.
+The local renderer runs Markdown, Mermaid, styles, local assets, and local PDF operations in the browser. Local document work has no mandatory upload.
 
-Server-side content processing happens only for explicitly requested capabilities such as AI compilation.
+Server-side processing of content happens only for explicitly requested capabilities, such as AI compilation.
 
-Telemetry is designed as privacy-conscious operational data, not as another document store. Edited document text should not need to be uploaded merely to calculate quality signals (for example local edit-distance buckets). Do not over-read this as a certified privacy program; legal documents should be checked separately.
+Telemetry is designed as a source of sanitized operational data. Document text is not uploaded to compute quality signals. The client schema forbids document, prompt, and user-id fields. Telemetry is on by default and can be turned off; that switch does not affect authentication, billing, or AI execution. See [ADR-002](decisions/ADR-002-client-side-rendering.md).
 
 ## Quality
 
 ### Current
 
+The current definition of transformation quality is implemented through:
+
 * transformation history;
-* admin observability of jobs;
+* administrative observability of jobs;
 * prompt versioning with publish / rollback;
-* output handling for generated artifacts;
-* cost / usage tracking through credits.
+* handling of the output of generated artifacts, including a Markdown acceptance check on a generation turn;
+* cost and credit-usage accounting.
 
-Depth of history, quality telemetry, and Compiler publication states (PUBLIC / INTERNAL / DISABLED) should be confirmed against the product repository.
+User-visible transformation history is `ai.history.retentionDays`: default 90 days, maximum 365. Administrative trace metadata defaults to 30 days. Raw bodies in the trace bucket can expire sooner.
 
-### Target
+### Explored quality direction — not implemented
 
-* Artifact Contract as the definition of success;
-* deterministic validators (parse, schema, required sections, renderable diagrams);
-* semantic consistency checks (probabilistic; not "AI verified");
-* evidence grounding;
+* an Artifact Contract as the definition of success;
+* deterministic validators (parse, schema, required sections, diagrams that render);
+* probabilistic semantic-consistency checks;
+* evidence links;
 * bounded repair loops;
-* Compiler Health metrics: success rate, acceptance rate, accepted unchanged, repair rate, validation failures, cost, latency.
+* Compiler Health metrics in the original full sense: success rate, acceptance rate, accepted without edits, repair rate, validation failures, cost, latency.
 
-Deterministic validation and probabilistic semantic checking are different. A second LLM pass is not treated as proof.
+Anonymous telemetry and an admin compiler-health query exist at `c67b4a7`. They cover outcome signals and aggregate counters. They are not the unimplemented contract and evidence model.
 
-### Quality telemetry direction
+### Explored quality-telemetry direction
 
 | Signal | Meaning |
 |---|---|
-| Pipeline trace | Operational path of an individual Compile |
-| Outcome signal | Accept / accept with edits / reject / regenerate / export / abandon |
-| Aggregate Compiler Health | Metrics by Compiler / version / template |
+| Pipeline | The operational path of one compile |
+| Transformation result | Accept / accept with edits / reject / regenerate / export / abandon |
+| Aggregate metrics | Metrics by Compiler / version / template |
 
-The long-term moat depends on measurable quality improvement, not on accumulating raw logs.
-
-## Non-Functional Requirements
+## Non-functional requirements
 
 | Attribute | Scenario | Approach |
 |---|---|---|
-| Privacy | A draft ADR must not be uploaded just to preview PDF | local-first renderer |
-| Security | USER must not publish prompt config | Cognito roles, server-side authorization |
-| Cost | A runaway compile must not unbounded-bill the founder | credits, job limits, replaceable provider |
-| Operability | Environment must be rebuildable | Terraform, GitHub Actions OIDC |
-| Change isolation | AI behavior changes without app deploy | runtime / versioned prompts |
-| Integrity | Missing source facts must not appear as truth | target: fail or warn instead of invent |
+| Privacy | An ADR draft must not be uploaded merely to preview a PDF | Local-first renderer |
+| Security | A USER must not publish prompt configuration | Cognito identity, server-side authorization from DynamoDB roles |
+| Cost | A failed compilation must not bill the founder without a bound | Credits, job limits, a replaceable provider. The residual gap is in [ADR-007](decisions/ADR-007-credits.md) |
+| Operability | The environment must be rebuildable | Terraform, GitHub Actions OIDC |
+| Change isolation | AI behavior changes without an application deploy | Runtime / versioned prompts |
+| Integrity | Missing source facts must not appear as truth | Target: fail or warn instead of inventing. Not implemented as an evidence model |
 
-## Failure Modes
+## Failure modes
 
-| Risk | Impact | Mitigation |
+| Risk | Consequence | Mitigation |
 |---|---|---|
-| Prompt or model regression | Worse artifacts in production | prompt versions, rollback, INTERNAL publication |
-| Unbounded LLM cost | Bill shock | credits, limits, job timeouts |
-| Webhook spoofing | Fake credit grants | Paddle signature verification |
-| Public S3 origin | Asset or config exposure | private origin + OAC |
-| Long-lived CI keys | Credential leak | GitHub OIDC |
-| Semantic-check theatre | False confidence in output | distinguish deterministic vs probabilistic checks |
-| Local/cloud split confusion | User thinks content stayed local after compile | explicit compile action |
+| Prompt or model regression | Worse artifacts in production | Prompt versions, rollback, INTERNAL publication. Implemented |
+| Unbounded LLM cost | Bill shock | Credits, limits, job timeouts. Implemented, with the residual unrecorded provider call in [ADR-007](decisions/ADR-007-credits.md) |
+| Forged webhook | Fictitious credit grants | Paddle signature verification. Implemented in the billing path |
+| Public S3 origin | Disclosure of assets or config | Private origin + OAC. Implemented |
+| Long-lived CI keys | Credential leak | GitHub OIDC. Implemented |
+| Semantic checks that only look rigorous | False confidence in the output | Separate deterministic and probabilistic checks. The semantic half is not implemented |
+| Local/cloud confusion | The user thinks the content stayed local after compile | An explicit compilation action. Implemented. Telemetry and remote images are separate requests |
 
-## Sizing and Cost Notes
+## Scale and cost assessment
 
-### Primary load drivers
+### Main load drivers
 
 - local rendering (client CPU; not billed as AWS compute);
-- transformation job rate and token volume;
-- admin observability queries;
+- transformation-job frequency and token volume;
+- administrative observability requests;
 - CloudFront traffic for the SPA;
-- DynamoDB reads/writes for jobs, credits, and config.
+- DynamoDB reads and writes for jobs, credits, and config.
 
-### Primary cost drivers
+### Main cost drivers
 
-- LLM provider usage (dominant variable cost);
+- LLM provider usage (the dominant variable cost);
 - Lambda / API Gateway;
 - DynamoDB;
 - CloudFront and S3;
@@ -104,15 +100,26 @@ The long-term moat depends on measurable quality improvement, not on accumulatin
 - Paddle fees;
 - observability storage.
 
-### Scaling tiers
+### Scaling levels
 
-See [Roadmap and Demonstration](09-roadmap-and-demonstration.md).
+See [Outcome, freeze, and demonstration](09-roadmap-and-demonstration.md). Further scaling work is stopped with the rest of the feature investment.
 
 ## Operations
 
 * Terraform for AWS;
 * GitHub Actions for build and deploy;
-* logs / metrics in the AWS account (exact backends TBD in this pack);
-* credit / cost protection on jobs;
-* runtime configuration and admin control plane;
-* prompt rollback without application redeploy.
+* logs and metrics in the AWS account (the exact backends are not fully inventoried in this pack);
+* credit and cost protection on jobs;
+* runtime configuration and the administrative control plane;
+* prompt rollback without redeploying the application.
+
+## Operational status after the freeze
+
+At the freeze, priority moves from expanding capability to keeping the system reproducible and the claims transparent:
+
+- infrastructure stays described by Terraform;
+- production secrets and roles are not copied into the public documentation;
+- implemented and explored items are marked separately;
+- new services are not added without an external product signal.
+
+The goal is to leave a reproducible architecture case, not to maintain the appearance of an active roadmap. The service itself is not removed by this decision. See [PDR-001](decisions/PDR-001-product-freeze.md).
