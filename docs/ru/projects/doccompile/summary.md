@@ -2,30 +2,30 @@
 
 ## Статус
 
-Завершённый продуктовый и архитектурный эксперимент. DocCompile вырос из local-first docs-as-code publisher в working serverless SaaS с AI-трансформациями, identity/RBAC, runtime configuration, credits и billing contour.
+Завершённый продуктовый и архитектурный эксперимент. DocCompile вырос из docs-as-code PDF-рендера в систему компиляции и публикации документов с контуром оплаты ИИ-преобразований.
 
-Активное feature-развитие заморожено после конкурентной проверки: renderer/editor-слой оказался зрелой commodity-категорией, а willingness to pay за controlled AI transformation не была достаточно подтверждена. Следующая архитектура Compiler / Harness сохранена как design exploration, а не как незавершённый roadmap.
+Дальнейшее развитие заморожено после проверки наполненности рынка: редактор и PDF-рендер оказались зрелой наполненной рынкой, а желание купить контролируемое ИИ-преобразование не было достаточно подтверждено. Следующая архитектура Компилятора / Харнесса сохранена как целевое видение продукта.
 
 ## Роль
 
-Основатель / System Analyst / Solution Architect: product discovery, requirements, domain/system design, AWS architecture, implementation ownership, security/privacy/cost trade-offs, AI workflow, billing integration и финальное stop decision.
+Основатель / System Analyst / Solution Architect: формализация требований, первичный доменный и system design, проработка архитектуры AWS, имплементация в агентном цикле ИИ, интеграция биллинга и финальное решение о завершении проекта.
 
 ## Стек
 
-Client SPA; AWS CloudFront, private S3/OAC, API Gateway, Lambda, DynamoDB, Cognito; Terraform; GitHub Actions + OIDC; external replaceable LLM provider; Paddle.
+Frontend: React 19; AWS CloudFront, private S3/OAC;
+Backend: API Gateway, Lambda, DynamoDB, Cognito, OpenAI API LLM provider; Paddle;  
+Deployment: GitHub Actions + OIDC; Terraform. 
 
-Точный production state отдельных интеграций следует подтверждать по продуктовому репозиторию.
+## Что реализовано
 
-## Что построено
-
-- portable Markdown / GFM + Mermaid + architecture icons + local assets;
-- professional themes, print layout и PDF;
-- local-first document processing;
-- serverless SaaS backend;
-- Cognito authentication и RBAC;
-- admin control plane;
-- runtime/versioned prompts с publish/rollback;
-- asynchronous AI transformation jobs;
+- Markdown / GFM + Mermaid + архитектурные иконки Iconify + локальные ассеты;
+- Стили, print layout и PDF-рендеринг;
+- запуск на стороне клиента без передачи документов на сервер;
+- бессервернный бэкенд;
+- Cognito аутентификация и RBAC;
+- Админка;
+- Версионированные промты;
+- асинхронные задачи трансформации;
 - credits / cost controls;
 - commercial billing contour.
 

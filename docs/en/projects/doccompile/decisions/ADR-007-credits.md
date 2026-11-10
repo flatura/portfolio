@@ -2,56 +2,40 @@
 
 - Decision status: Accepted
 - Implementation status: Implemented
-- Decision date: Unknown
-- Related records: [ADR-002](ADR-002-client-side-rendering.md), [ADR-008](ADR-008-runtime-prompts.md), [PDR-001](PDR-001-product-freeze.md)
 
 ## Context and decision question
 
-An LLM call has a variable cost. Charging for PDF export would stop local publishing from being fully usable without payment. Leaving model calls unlimited would leave the provider bill unbounded by a user action.
+An LLM call has a variable cost. Charging for PDF export would mean local publishing is no longer complete without payment. Giving away unlimited model calls would leave the provider bill unbounded by any user action.
 
-The question: which unit bounds and sells server-side AI work without degrading local rendering?
+The question: which unit limits and sells server-side AI work without degrading local rendering?
 
 ## Decision drivers
 
-- Cost is attached to the model call, not to PDF quality.
+- Cost is tied to the model call, not to PDF quality.
 - Local creation and publishing stay usable without credits.
-- A charge has to be attributable to a user and a job.
-- Repeating the same request must not charge a second credit.
+- A charge must be attributable to a user and a job.
+- Repeating the same request must not charge a credit a second time.
 
 ## Decision
 
-Credits meter AI and other compute-heavy operations. Local rendering and PDF do not require credits and are not degraded to push payment.
+Credits meter AI operations and other compute-heavy operations. Local rendering and PDF do not require a credit, and they are not degraded in order to push the user toward payment.
 
-## Alternatives considered
+## Alternatives
 
-The record names three options that were not chosen: subscription-only access with unlimited AI, a price per PDF, and hiding rendering quality behind a paywall. No price trial is recorded.
+1. Subscription only, with unlimited AI - there are not sufficient grounds to claim demand for such a subscription.
+2. A price for every PDF - does not fit the product constraints.
+3. Lower rendering quality behind a paywall - does not fit the product constraints.
 
 ## Rationale
 
-The unit matches what creates the variable provider bill. The local publishing last mile stays available without that bill.
+The unit matches what creates the variable provider bill. The local last mile of publishing stays available without that bill. Metering per model call also lets the user control their own spend and avoid paying for calls they do not need.
 
-## Consequences
+## Trade-offs and limitations
 
-- The user has to understand balance, reservation, and release, not a single subscription price.
-- An unclear pack reduces AI use even while rendering stays free.
-- Credits do not improve the text. They bound the cost.
-
-## Mitigations and implementation gaps
-
-- Job-level accounting is implemented. The balance is stored apart from the profile. The path is reserve on admission, consume on success, and release on failure, cancellation, and a stale reservation. Replaying the same `Idempotency-Key` with the same fingerprint does not create a second reservation. See `backend/src/domain/creditAccount.ts` and `backend/src/services/transformationAdmission.ts`.
-- Duplicate SQS delivery does not call the provider twice: the `QUEUED → RUNNING` transition is conditional. Implemented.
-- HTTP throttling, the worker timeout, and the reservation lease are implemented. See `docs/deployment.md` in the product repository.
-- A residual gap is recorded in that same document: if the provider has already responded and the worker dies before writing `COMPLETED`, redelivery fails the job, returns the credit, and does not record the call that was already spent. Exactly one provider call is not guaranteed.
-- The monthly ceiling can be exceeded by the amount of daily reservations still in flight. That is a documented bound, not a separate decision.
-- Paddle is wired as merchant of record: browser checkout, a signature-checked webhook, and billing queues. The exhausted-credit UI separately says "Paid plans coming soon". A live production charge was not confirmed by this review: the code path exists, and a completed sale is unverified.
+- The user needs to understand balance, reservation, and refund, rather than a single subscription price.
+- An unclear package reduces use of AI, even if rendering stays free.
+- Credits do not raise the quality of the text. They limit cost.
 
 ## Revisit conditions
 
-A segment appears that wants one subscription price and no credit balance, or provider pricing appears that makes a credit pack impossible to explain.
-
-## References
-
-- [`backend/src/domain/creditAccount.ts`](https://github.com/flatura/doc_forge/blob/c67b4a7/backend/src/domain/creditAccount.ts)
-- [`backend/src/services/transformationAdmission.ts`](https://github.com/flatura/doc_forge/blob/c67b4a7/backend/src/services/transformationAdmission.ts)
-- [`docs/deployment.md`](https://github.com/flatura/doc_forge/blob/c67b4a7/docs/deployment.md) — limits and the residual gap.
-- [`infra/billing.tf`](https://github.com/flatura/doc_forge/blob/c67b4a7/infra/billing.tf)
+A segment appears that needs one subscription price and no credit balance, or a provider price appears at which a credit package cannot be explained to the user.
