@@ -67,7 +67,21 @@ plugins:
                     - projects/doccompile/index.md
                     - Архитектура и интеграции: projects/doccompile/06-architecture-and-integrations.md
                     - Решения, компромиссы и риски: projects/doccompile/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/doccompile/09-roadmap-and-demonstration.md
+                    - Каталог решений:
+                        - projects/doccompile/decisions/index.md
+                        - ADR-001 Markdown: projects/doccompile/decisions/ADR-001-markdown-source.md
+                        - ADR-002 Рендеринг в браузере: projects/doccompile/decisions/ADR-002-client-side-rendering.md
+                        - ADR-003 Serverless: projects/doccompile/decisions/ADR-003-serverless.md
+                        - ADR-004 AWS: projects/doccompile/decisions/ADR-004-aws.md
+                        - ADR-005 Terraform: projects/doccompile/decisions/ADR-005-terraform.md
+                        - ADR-006 Cognito: projects/doccompile/decisions/ADR-006-cognito.md
+                        - ADR-007 Кредиты: projects/doccompile/decisions/ADR-007-credits.md
+                        - ADR-008 Промпты: projects/doccompile/decisions/ADR-008-runtime-prompts.md
+                        - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
+                        - ADR-010 Слой обработки: projects/doccompile/decisions/ADR-010-processing-layer.md
+                        - PDR-001 Заморозка: projects/doccompile/decisions/PDR-001-product-freeze.md
+                        - Риски: projects/doccompile/decisions/risks.md
+                    - Итог, заморозка и демонстрация: projects/doccompile/09-roadmap-and-demonstration.md
                     - Всё вместе: projects/doccompile/all-in-one.md
                     - Архитектурное ревью: projects/doccompile/architecture-review.md
                 - AI Operational Intelligence Prototype:
@@ -145,7 +159,21 @@ nav:
           - projects/doccompile/index.md
           - Architecture and Integrations: projects/doccompile/06-architecture-and-integrations.md
           - Decisions, Trade-offs, and Risks: projects/doccompile/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/doccompile/09-roadmap-and-demonstration.md
+          - Decision records:
+              - projects/doccompile/decisions/index.md
+              - ADR-001 Markdown: projects/doccompile/decisions/ADR-001-markdown-source.md
+              - ADR-002 Browser rendering: projects/doccompile/decisions/ADR-002-client-side-rendering.md
+              - ADR-003 Serverless: projects/doccompile/decisions/ADR-003-serverless.md
+              - ADR-004 AWS: projects/doccompile/decisions/ADR-004-aws.md
+              - ADR-005 Terraform: projects/doccompile/decisions/ADR-005-terraform.md
+              - ADR-006 Cognito: projects/doccompile/decisions/ADR-006-cognito.md
+              - ADR-007 Credits: projects/doccompile/decisions/ADR-007-credits.md
+              - ADR-008 Prompts: projects/doccompile/decisions/ADR-008-runtime-prompts.md
+              - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
+              - ADR-010 Processing layer: projects/doccompile/decisions/ADR-010-processing-layer.md
+              - PDR-001 Product freeze: projects/doccompile/decisions/PDR-001-product-freeze.md
+              - Risks: projects/doccompile/decisions/risks.md
+          - Outcome, freeze, and demonstration: projects/doccompile/09-roadmap-and-demonstration.md
           - All-in-one: projects/doccompile/all-in-one.md
           - Architecture review: projects/doccompile/architecture-review.md
       - AI Operational Intelligence Prototype:
