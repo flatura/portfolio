@@ -84,6 +84,38 @@ plugins:
                     - Итог, заморозка и демонстрация: projects/doccompile/09-roadmap-and-demonstration.md
                     - Всё вместе: projects/doccompile/all-in-one.md
                     - Архитектурное ревью: projects/doccompile/architecture-review.md
+                - ProcLoom:
+                    - Каталог решений:
+                        - projects/procloom/adr/index.md
+                        - ADR-001 Нет backend: projects/procloom/adr/ADR-001-no-always-on-backend.md
+                        - ADR-002 Статическая доставка AWS: projects/procloom/adr/ADR-002-aws-static-delivery.md
+                        - ADR-003 Terraform: projects/procloom/adr/ADR-003-terraform.md
+                        - ADR-004 Исполнение в браузере: projects/procloom/adr/ADR-004-browser-execution.md
+                        - ADR-005 Ограниченный DSL: projects/procloom/adr/ADR-005-bounded-dsl.md
+                        - ADR-006 Сетевые возможности: projects/procloom/adr/ADR-006-network-capabilities.md
+                        - ADR-007 IndexedDB: projects/procloom/adr/ADR-007-indexeddb-state.md
+                        - ADR-008 Вкладки: projects/procloom/adr/ADR-008-cross-tab-effects.md
+                        - ADR-009 Звук: projects/procloom/adr/ADR-009-notification-audio.md
+                        - ADR-010 Фрагмент URL: projects/procloom/adr/ADR-010-url-sharing.md
+                        - ADR-011 Переносимые файлы: projects/procloom/adr/ADR-011-portable-files.md
+                        - ADR-012 iframe: projects/procloom/adr/ADR-012-iframe-embed.md
+                        - ADR-013 DSL и IR: projects/procloom/adr/ADR-013-dsl-ast-ir.md
+                        - ADR-014 Неизменяемый снимок: projects/procloom/adr/ADR-014-immutable-snapshot.md
+                        - ADR-015 Время и восстановление: projects/procloom/adr/ADR-015-time-and-recovery.md
+                        - ADR-016 PWA офлайн: projects/procloom/adr/ADR-016-pwa-offline-shell.md
+                        - ADR-017 Ядро TypeScript: projects/procloom/adr/ADR-017-modular-typescript-core.md
+                        - ADR-018 Недоверенный ввод: projects/procloom/adr/ADR-018-untrusted-input.md
+                        - ADR-019 Телеметрия: projects/procloom/adr/ADR-019-product-telemetry.md
+                        - ADR-020 OIDC: projects/procloom/adr/ADR-020-oidc-deployment.md
+                        - ADR-021 Совместимость состояния: projects/procloom/adr/ADR-021-state-compatibility.md
+                        - ADR-022 Календарь: projects/procloom/adr/ADR-022-calendar-semantics.md
+                        - ADR-023 Параллельные ветви: projects/procloom/adr/ADR-023-parallel-target.md
+                        - ADR-024 Секреты: projects/procloom/adr/ADR-024-runtime-secret-bindings.md
+                        - ADR-025 Hosted Runtime: projects/procloom/adr/ADR-025-hosted-runtime-hypothesis.md
+                        - ADR-026 Версии процедуры: projects/procloom/adr/ADR-026-procedure-versioning.md
+                        - PDR-001 Граница продукта: projects/procloom/adr/PDR-001-product-boundary.md
+                        - PDR-002 Открытое ядро: projects/procloom/adr/PDR-002-open-core-boundary.md
+                        - Оценка: projects/procloom/adr/assessment-and-verification-ru.md
                 - AI Operational Intelligence Prototype:
                     - projects/ai_oip/index.md
                     - Архитектура и интеграции: projects/ai_oip/06-architecture-and-integrations.md
@@ -176,6 +208,38 @@ nav:
           - Outcome, freeze, and demonstration: projects/doccompile/09-roadmap-and-demonstration.md
           - All-in-one: projects/doccompile/all-in-one.md
           - Architecture review: projects/doccompile/architecture-review.md
+      - ProcLoom:
+          - Decision records:
+              - projects/procloom/adr/index.md
+              - ADR-001 No always-on backend: projects/procloom/adr/ADR-001-no-always-on-backend.md
+              - ADR-002 AWS static delivery: projects/procloom/adr/ADR-002-aws-static-delivery.md
+              - ADR-003 Terraform: projects/procloom/adr/ADR-003-terraform.md
+              - ADR-004 Browser execution: projects/procloom/adr/ADR-004-browser-execution.md
+              - ADR-005 Bounded DSL: projects/procloom/adr/ADR-005-bounded-dsl.md
+              - ADR-006 Network capabilities: projects/procloom/adr/ADR-006-network-capabilities.md
+              - ADR-007 IndexedDB: projects/procloom/adr/ADR-007-indexeddb-state.md
+              - ADR-008 Cross-tab effects: projects/procloom/adr/ADR-008-cross-tab-effects.md
+              - ADR-009 Notification audio: projects/procloom/adr/ADR-009-notification-audio.md
+              - ADR-010 URL sharing: projects/procloom/adr/ADR-010-url-sharing.md
+              - ADR-011 Portable files: projects/procloom/adr/ADR-011-portable-files.md
+              - ADR-012 iframe embed: projects/procloom/adr/ADR-012-iframe-embed.md
+              - ADR-013 DSL and IR: projects/procloom/adr/ADR-013-dsl-ast-ir.md
+              - ADR-014 Immutable snapshot: projects/procloom/adr/ADR-014-immutable-snapshot.md
+              - ADR-015 Time and recovery: projects/procloom/adr/ADR-015-time-and-recovery.md
+              - ADR-016 PWA offline: projects/procloom/adr/ADR-016-pwa-offline-shell.md
+              - ADR-017 TypeScript core: projects/procloom/adr/ADR-017-modular-typescript-core.md
+              - ADR-018 Untrusted input: projects/procloom/adr/ADR-018-untrusted-input.md
+              - ADR-019 Telemetry: projects/procloom/adr/ADR-019-product-telemetry.md
+              - ADR-020 OIDC: projects/procloom/adr/ADR-020-oidc-deployment.md
+              - ADR-021 State compatibility: projects/procloom/adr/ADR-021-state-compatibility.md
+              - ADR-022 Calendar: projects/procloom/adr/ADR-022-calendar-semantics.md
+              - ADR-023 Parallel: projects/procloom/adr/ADR-023-parallel-target.md
+              - ADR-024 Secrets: projects/procloom/adr/ADR-024-runtime-secret-bindings.md
+              - ADR-025 Hosted runtime: projects/procloom/adr/ADR-025-hosted-runtime-hypothesis.md
+              - ADR-026 Versioning: projects/procloom/adr/ADR-026-procedure-versioning.md
+              - PDR-001 Product boundary: projects/procloom/adr/PDR-001-product-boundary.md
+              - PDR-002 Open core: projects/procloom/adr/PDR-002-open-core-boundary.md
+              - Assessment: projects/procloom/adr/assessment-and-verification-ru.md
       - AI Operational Intelligence Prototype:
           - projects/ai_oip/index.md
           - Architecture and Integrations: projects/ai_oip/06-architecture-and-integrations.md

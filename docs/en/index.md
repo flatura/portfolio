@@ -1,107 +1,100 @@
-# Dmitry M. - System Analyst / Solution Design Analyst
+# Dmitrii Morozov
 
-I work on system analysis and solution design for enterprise and product systems.
+<div class="home-hero" markdown>
 
-My strongest area is turning complex business domains into implementable system models: data structures, roles, user scenarios, integration flows, API contracts, constraints, edge cases, documentation, and development-ready tasks.
+Senior Systems Analyst
 
-I have a hands-on engineering background: years of infrastructure and internal IT systems experience, Java/Spring, SQL, PostgreSQL, integration specifications, GIS/data tooling, and applied prototypes. This allows me to work not only with requirements, but also with the technical consequences of design decisions.
+End-to-End Solution Design & Delivery
+{ .home-focus }
 
-## Professional Focus
+I work on complex domains, data, APIs, integrations, and architecture decisions, and carry them through implementation and verification. Nearly four years of enterprise systems analysis; since late 2025, independent B2B products with specification-driven AI-assisted implementation under human review. AI is a delivery method, not the role.
 
-* System analysis for enterprise and B2B systems
-* Technical solution design
-* Data models, reference data, and entity lifecycles
-* API contracts and integration flows
-* RBAC, access rights, and context-specific constraints
-* Data import, validation, processing, and traceability
-* Development-oriented documentation: C4, DFD, BPMN, ADR, specifications
-* Backend-aware analysis: design with implementation, operations, and support in mind
+[LinkedIn](https://www.linkedin.com/in/morozovda-sa) · [GitHub](https://github.com/flatura) · [Selected projects](#selected-projects)
 
-## Where I Bring the Most Value
+</div>
 
-I am useful in situations where simply “collecting requirements” is not enough.
+## Selected projects { #selected-projects }
 
-Typical cases:
+<div class="grid cards home-projects" markdown>
 
-* the domain is complex, ambiguous, or poorly formalized;
-* a business idea has to be translated into a system structure;
-* processes, data, roles, integrations, and constraints have to be connected;
-* development teams need clear models, contracts, and scenarios;
-* an existing solution has to be analyzed, stabilized, or prepared for further development;
-* there is a missing technical layer between business, analysis, architecture, and engineering.
+-   ![Linnata global map with plant search and mapped collection areas](/portfolio/assets/botanical/map.png){ loading=lazy .off-glb }
 
-## Engineering Foundation
+    __Linnata__
 
-**Analysis and design:** System Analysis, Solution Design, Data Modeling, Integration Design, API Design, ETL Specifications, C4, DFD, BPMN, ADR.
+    B2B platform for botanical collections: scientific taxonomy, specimens, locations, and mapped collection areas.
 
-**Backend and data:** Java, Spring Boot, JDBC, PostgreSQL, SQL, Python.
+    Co-founder and technical architecture owner, from the domain model through pilot delivery.
 
-**Infrastructure and delivery context:** Docker, Linux, Nginx, GitHub, GitLab, AWS basics, S3-compatible storage, observability basics.
+    domain modeling, Java/Spring Boot, PostGIS
+    { .home-tags }
 
-**AI-assisted systems:** controlled LLM execution, tool registry, execution traces, evidence-backed responses. I treat AI not as a replacement for architecture and analysis, but as an additional system layer that requires boundaries, verification, and traceability.
+    [Case study](projects/botanical/) · [Live](https://linnata.com)
 
-## Key Projects
+-   __DocCompile__
 
-### Botanical B2B SaaS
+    SaaS for compiling professional artifacts from Markdown, with local-first rendering and credit-metered AI transformations.
 
-A B2B SaaS platform for botanical collection management: multi-tenancy, RBAC, scientific taxonomy, plant specimens, departments, locations, lists, Excel import, images, QR labels, and public organization pages.
+    Founder: product owner, system architect, and implementation owner.
 
-My role: system design, domain modeling, data structure, backend/frontend coordination, import flows, access control, architecture decisions, and MVP implementation.
+    docs-as-code, AWS serverless, controlled AI
+    { .home-tags }
 
-* [details](projects/botanical/)
+    [Case study](projects/doccompile/) · [Live](https://doccompile.com)
 
-### DocCompile
+-   __ProcLoom / TickFlow__
 
-A SaaS platform for compiling professional artifacts from Markdown: local-first rendering with Mermaid, architecture icons, and PDF export; AWS serverless backend; Cognito; credit-metered AI transformations; and a documented pivot from proprietary workspace to a processing layer.
+    Platform for authoring, running, sharing, and embedding executable procedures.
 
-My role: Founder — product owner, system architect, and implementation owner.
+    Author of the concept; systems analyst and architect of the specification-driven product.
 
-* [details](projects/doccompile/)
+    procedures as code, DSL, web runtime
+    { .home-tags }
 
-### Enterprise GIS / Railway Graph Tooling
+    [Live](https://procloom.app)
 
-An internal tool for working with railway infrastructure data: graph preparation, geodata processing, visualization, editing, and data-loading optimization.
+-   __Enterprise GIS / Railway tooling__
 
-My role: system analysis, data model design, prototyping, Java/Spring Boot, PostgreSQL, OpenLayers, and preparation of the solution for internal use.
+    Internal tooling for railway infrastructure data: graph preparation, geodata processing, visualization, and editing.
 
-* [details](projects/enterprise_gis/)
+    Systems analysis, data-model design, and prototyping for internal use.
 
-### FMCG Decision-Support Initiatives
+    geodata, Java/Spring Boot, OpenLayers
+    { .home-tags }
 
-Participation in analysis and solution design for demand forecasting and production planning initiatives in an FMCG context.
+    [Case study](projects/enterprise_gis/)
 
-My role: system analysis, process description, integration flows, DFD/C4, SQL, specifications, and collaboration with R&D, DS and architecture teams.
+</div>
 
-* [details](projects/fmcg_forecaster_planner.md)
+## Enterprise experience
 
-### AI Operational Intelligence Prototype
+### Railway GIS
 
-A technical PoC of controlled LLM execution for evidence-backed analytics: chat-like UI, experimental LangGraph flow, tool registry concept, execution traces, and answers grounded in synthetic data.
+The mapping work reduced cold data load from 24s to 4s. A tool from that work is used to prepare 10,000+ infrastructure objects.
 
-My role: System Designer, AI-assisted Prototype Engineer — execution flow design, scenarios, synthetic datasets, tool registry concept, prototyping, and validation of the approach.
+[Case study](projects/enterprise_gis/)
 
-* [details](projects/ai_oip/)
+### FMCG
 
-## Internal Initiatives
+Participation in analysis and design of data models, API specifications, and ETL contracts for demand forecasting and production planning.
 
-### Serverless Transcriber
+[Case study](projects/fmcg_forecaster_planner.md)
 
-A serverless prototype of a transcription service on AWS: audio upload, file storage, processing execution, result persistence, and API access.
+## Expertise and approach
 
-My role: solution architecture, backend/API design, AWS Lambda, S3, API Gateway, DynamoDB, Terraform, and Python.
+### Systems analysis
 
-* [details](projects/serverless_transcriber/)
+Formalizing complex domains into entities, scenarios, constraints, and specifications that development can implement.
 
-## Target Roles
+### Solution design
 
-* Senior System Analyst
-* Technical System Analyst
-* Solution Design Analyst
-* System Analyst on a Solution Architecture track
-* Associate / Junior Solution Architect in a team with a strong architecture function
+Connecting data models, API contracts, integrations, and architecture decisions into one implementable solution.
 
-## Positioning
+### End-to-end delivery
 
-I do not position myself as a pure business analyst, pure backend developer, or full enterprise architect.
+Carrying a specification through implementation and verification, with AI-assisted implementation kept under human review.
 
-My working area is between business context, system models, data, integrations, constraints, and implementation. I help turn complex or unclear problems into systems that can be discussed, estimated, implemented, and evolved.
+## Contact and availability
+
+Fully remote contract work, and selected full-time Senior Systems Analyst and solution design roles.
+
+[LinkedIn](https://www.linkedin.com/in/morozovda-sa) · [GitHub](https://github.com/flatura)
