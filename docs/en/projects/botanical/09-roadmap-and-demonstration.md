@@ -14,28 +14,28 @@
 ### Global map
 
 <figure markdown>
-![UI_1](/portfolio/assets/botanical/map.png)
+![UI_1](../../../assets/botanical/map.png)
 <figcaption>Global map</figcaption>
 </figure>
 
 ### Plant management
 
 <figure markdown>
-![UI_2](/portfolio/assets/botanical/plants.png)
+![UI_2](../../../assets/botanical/plants.png)
 <figcaption>Plant management</figcaption>
 </figure>
 
 ### Places and boundaries management
 
 <figure markdown>
-![UI_3](/portfolio/assets/botanical/places.png)
+![UI_3](../../../assets/botanical/places.png)
 <figcaption>Places and boundaries management</figcaption>
 </figure>
 
 ### AI-assisted plant import
 
 <figure markdown>
-![UI_4](/portfolio/assets/botanical/import.png)
+![UI_4](../../../assets/botanical/import.png)
 <figcaption>AI-assisted plant import</figcaption>
 </figure>
 

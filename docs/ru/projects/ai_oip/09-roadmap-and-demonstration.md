@@ -81,31 +81,31 @@
 ### «Что ты умеешь?»
 
 <figure markdown>
-![UI_1](/portfolio/assets/ai_oip/what.png)
+![UI_1](../../../assets/ai_oip/what.png)
 <figcaption>Прототипный каталог диагностических путей и tools</figcaption>
 </figure>
 
 ### Финансовый диагностический путь: гипотеза о падении валовой маржи
 
 <figure markdown>
-![UI_2](/portfolio/assets/ai_oip/gross_margin.png)
+![UI_2](../../../assets/ai_oip/gross_margin.png)
 <figcaption>Диагностика финансовых показателей: гипотеза падения маржи</figcaption>
 </figure>
 
 <figure markdown>
-![UI_3](/portfolio/assets/ai_oip/gross_margin_report.png)
+![UI_3](../../../assets/ai_oip/gross_margin_report.png)
 <figcaption>Диагностика финансовых показателей: отчёт об использовании</figcaption>
 </figure>
 
 <figure markdown>
-![UI_4](/portfolio/assets/ai_oip/tools_called.png)
+![UI_4](../../../assets/ai_oip/tools_called.png)
 <figcaption>Диагностика финансовых показателей: вызванные инструменты и run details</figcaption>
 </figure>
 
 ### Операционный диагностический путь: аномалии KPI
 
 <figure markdown>
-![UI_5](/portfolio/assets/ai_oip/KPI.png)
+![UI_5](../../../assets/ai_oip/KPI.png)
 <figcaption>Диагностика операционных аномалий на стыке delivery, ITSM, PMO и документов</figcaption>
 </figure>
 

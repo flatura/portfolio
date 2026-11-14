@@ -62,31 +62,31 @@ This scenario shows the intended product direction: not only retrieving delayed 
 ### "What can you do?"
 
 <figure markdown>
-![UI_1](/portfolio/assets/ai_oip/what.png)
+![UI_1](../../../assets/ai_oip/what.png)
 <figcaption>Prototype catalog of diagnostic paths and tools</figcaption>
 </figure>
 
 ### Financial diagnostic path: gross margin drop hypothesis
 
 <figure markdown>
-![UI_2](/portfolio/assets/ai_oip/gross_margin.png)
+![UI_2](../../../assets/ai_oip/gross_margin.png)
 <figcaption>Financial performance diagnosis with tool-based evidence</figcaption>
 </figure>
 
 <figure markdown>
-![UI_3](/portfolio/assets/ai_oip/gross_margin_report.png)
+![UI_3](../../../assets/ai_oip/gross_margin_report.png)
 <figcaption>Financial performance diagnosis usage report</figcaption>
 </figure>
 
 <figure markdown>
-![UI_4](/portfolio/assets/ai_oip/tools_called.png)
+![UI_4](../../../assets/ai_oip/tools_called.png)
 <figcaption>Financial performance diagnosis: called tools and run details</figcaption>
 </figure>
 
 ### Operational diagnostic path: KPI anomaly
 
 <figure markdown>
-![UI_5](/portfolio/assets/ai_oip/KPI.png)
+![UI_5](../../../assets/ai_oip/KPI.png)
 <figcaption>Operational anomaly diagnosis across delivery, ITSM, PMO, and documents</figcaption>
 </figure>
 

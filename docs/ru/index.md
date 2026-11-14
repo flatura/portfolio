@@ -17,7 +17,7 @@
 
 <div class="grid cards home-projects" markdown>
 
--   ![Глобальная карта Linnata с поиском растений и участками коллекции](/portfolio/assets/botanical/map.png){ loading=lazy .off-glb }
+-   ![Глобальная карта Linnata с поиском растений и участками коллекции](../assets/botanical/map.png){ loading=lazy .off-glb }
 
     __Linnata__
 
@@ -28,7 +28,7 @@
     доменное моделирование, Java/Spring Boot, PostGIS
     { .home-tags }
 
-    [Кейс](projects/botanical/) · [Сайт](https://linnata.com)
+    [Кейс](projects/botanical/index.md) · [Сайт](https://linnata.com)
 
 -   __DocCompile__
 
@@ -39,7 +39,7 @@
     docs-as-code, AWS serverless, управляемый ИИ
     { .home-tags }
 
-    [Кейс](projects/doccompile/) · [Сайт](https://doccompile.com)
+    [Кейс](projects/doccompile/index.md) · [Сайт](https://doccompile.com)
 
 -   __ProcLoom / TickFlow__
 
@@ -61,7 +61,7 @@
     геоданные, Java/Spring Boot, OpenLayers
     { .home-tags }
 
-    [Кейс](projects/enterprise_gis/)
+    [Кейс](projects/enterprise_gis/index.md)
 
 </div>
 
@@ -71,7 +71,7 @@
 
 За счёт работ по отображению на карте холодная загрузка данных сократилась с 24 с до 4 с. Инструмент из этой работы используется для подготовки более 10 000 инфраструктурных объектов.
 
-[Кейс](projects/enterprise_gis/)
+[Кейс](projects/enterprise_gis/index.md)
 
 ### FMCG
 

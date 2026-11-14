@@ -110,7 +110,7 @@ All 35 baseline entries are accounted for below. Consolidation groups decisions 
 
 ## Sources
 
-- [Architecture baseline v0.1](sources/architecture-baseline-v0.1.md), supplied unmodified. Internal `FILE:` labels identify the original sections cited in each record; these are section identities, not claims about current repository paths.
+- [Architecture baseline v0.1](../discovery/TickFlow_Architecture_Baseline_v0.1.md), supplied unmodified. Internal `FILE:` labels identify the original sections cited in each record; these are section identities, not claims about current repository paths.
 - Author's draft supplied in this conversation: cost, AWS Free Tier motivation, Terraform lifecycle, local execution, ping restrictions, multi-tab recovery, sound, and sharing.
 - [Assessment and verification notes](assessment-and-verification-ru.md)
 

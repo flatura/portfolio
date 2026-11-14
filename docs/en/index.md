@@ -17,7 +17,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 <div class="grid cards home-projects" markdown>
 
--   ![Linnata global map with plant search and mapped collection areas](/portfolio/assets/botanical/map.png){ loading=lazy .off-glb }
+-   ![Linnata global map with plant search and mapped collection areas](../assets/botanical/map.png){ loading=lazy .off-glb }
 
     __Linnata__
 
@@ -28,7 +28,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
     domain modeling, Java/Spring Boot, PostGIS
     { .home-tags }
 
-    [Case study](projects/botanical/) · [Live](https://linnata.com)
+    [Case study](projects/botanical/index.md) · [Live](https://linnata.com)
 
 -   __DocCompile__
 
@@ -39,7 +39,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
     docs-as-code, AWS serverless, controlled AI
     { .home-tags }
 
-    [Case study](projects/doccompile/) · [Live](https://doccompile.com)
+    [Case study](projects/doccompile/index.md) · [Live](https://doccompile.com)
 
 -   __ProcLoom / TickFlow__
 
@@ -61,7 +61,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
     geodata, Java/Spring Boot, OpenLayers
     { .home-tags }
 
-    [Case study](projects/enterprise_gis/)
+    [Case study](projects/enterprise_gis/index.md)
 
 </div>
 
@@ -71,7 +71,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 The mapping work reduced cold data load from 24s to 4s. A tool from that work is used to prepare 10,000+ infrastructure objects.
 
-[Case study](projects/enterprise_gis/)
+[Case study](projects/enterprise_gis/index.md)
 
 ### FMCG
 

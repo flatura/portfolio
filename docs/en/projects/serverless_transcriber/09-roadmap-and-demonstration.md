@@ -14,21 +14,21 @@
 ### Main menu
 
 <figure markdown>
-![UI_1](/portfolio/assets/transcriber/main_menu.webp)
+![UI_1](../../../assets/transcriber/main_menu.webp)
 <figcaption>Main menu</figcaption>
 </figure>
 
 ### Uploading an audio recording
 
 <figure markdown>
-![UI_1](/portfolio/assets/transcriber/loading.webp)
+![UI_1](../../../assets/transcriber/loading.webp)
 <figcaption>Uploading an audio recording</figcaption>
 </figure>
 
 ### File processing
 
 <figure markdown>
-![UI_1](/portfolio/assets/transcriber/processed.webp)
+![UI_1](../../../assets/transcriber/processed.webp)
 <figcaption>Processing the recording</figcaption>
 </figure>
 

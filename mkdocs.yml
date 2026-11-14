@@ -80,7 +80,6 @@ plugins:
                         - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
                         - ADR-010 Слой обработки: projects/doccompile/decisions/ADR-010-processing-layer.md
                         - PDR-001 Заморозка: projects/doccompile/decisions/PDR-001-product-freeze.md
-                        - Риски: projects/doccompile/decisions/risks.md
                     - Итог, заморозка и демонстрация: projects/doccompile/09-roadmap-and-demonstration.md
                     - Всё вместе: projects/doccompile/all-in-one.md
                     - Архитектурное ревью: projects/doccompile/architecture-review.md
@@ -204,7 +203,6 @@ nav:
               - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
               - ADR-010 Processing layer: projects/doccompile/decisions/ADR-010-processing-layer.md
               - PDR-001 Product freeze: projects/doccompile/decisions/PDR-001-product-freeze.md
-              - Risks: projects/doccompile/decisions/risks.md
           - Outcome, freeze, and demonstration: projects/doccompile/09-roadmap-and-demonstration.md
           - All-in-one: projects/doccompile/all-in-one.md
           - Architecture review: projects/doccompile/architecture-review.md

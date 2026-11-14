@@ -104,7 +104,7 @@ A procedure that must continue with no document open. That revisit is the hosted
 
 #### Context
 
-ADR-006 is an accepted register row: the DSL is the public portable contract, and the IR is internal. ADR-007 is the only separate ADR, status Accepted, date 2026-10-08. It records the parser library. The IR alternative in this section is an analytical inference. The parser alternatives are the ones ADR-007 records. The public summary is [ADR-007](adr/adr-007-parser.md).
+ADR-006 is an accepted register row: the DSL is the public portable contract, and the IR is internal. ADR-007 is the only separate ADR, status Accepted, date 2026-10-08. It records the parser library. The IR alternative in this section is an analytical inference. The parser alternatives are the ones ADR-007 records. The public summary is ADR-007.
 
 #### Decision
 
