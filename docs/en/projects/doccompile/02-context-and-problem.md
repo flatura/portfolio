@@ -1,66 +1,17 @@
-# Context and problem
+# Context and Problem
 
 ## Context
 
-LLMs and technical specialists are good at producing structured text, code, requirements, diagrams, and architecture discussions. In a docs-as-code workflow those artifacts are usually stored as Markdown. Turning that material into a professional deliverable still often requires copying it by hand into Word, Google Docs, or another document editor.
-
-Diagrams are a typical break. A Mermaid sequence or a C4 sketch lives next to the source in Git, and then has to be redrawn or exported into a slide or into Word. The published PDF diverges from the source. The docs-as-code workflow breaks on the last mile.
-
-The original product therefore focused on a portable path:
-
-```text
-portable Markdown
--> diagrams-as-code
--> professional rendering
--> PDF
-```
-
-Markdown remains the source of truth. The product relies on portable standards: GFM / Markdown, Mermaid, Iconify-compatible architecture icons, YAML front matter, ordinary image and asset links, and later, potentially, LaTeX. The content has to stay compatible with Git / GitHub, VS Code / Cursor, MkDocs, Mermaid tools, and ordinary Markdown tooling.
+A systems analyst is preparing an integration specification for approval. The description, requirements table, and Mermaid sequence diagram are already in a single Markdown file in Git. The team reviews changes in a pull request, and the client needs a polished PDF they can open and share.
 
 ## Problem
 
-Two problems stacked on each other.
+### Publishing from Markdown
 
-### 1. The publishing last mile
+If the analyst moves the text into Word and inserts the diagram as an image, they now have a separate copy to maintain. After a change in Git, they have to copy the updated text, replace the diagram, and check that the PDF reflects the right version.
 
-Professionals already have the source material. They do not need another place to type. They need a reliable way to:
+With DocCompile, Markdown remains the single source of truth. In the same editor, the analyst can preview tables, code blocks, and Mermaid diagrams with AWS icons, switch document themes, and export a PDF. Preview and export run locally in the browser without sending the source document to a server. If one diagram fails to render, the rest of the document can still be previewed and exported.
 
-- keep Markdown as the working format;
-- render diagrams without a proprietary canvas;
-- produce a professional PDF that matches the source;
-- keep one broken diagram from taking down the whole document;
-- do this without uploading confidential drafts into a cloud workspace they do not control.
+### Turning a Rough Draft into a Document
 
-Raw meeting notes and transcripts make the last mile more expensive. An expert still has to turn raw source into an ADR, a requirements pack, a résumé, or a proposal. That work is repetitive, easy to get slightly wrong, and hard to check.
-
-### 2. The pull of a cloud workspace
-
-During product development, a proprietary cloud document store looked like the natural SaaS expansion: a workspace, document management, and a broader editor. That path would have put DocCompile into competition for where documents live, against Notion, Confluence, GitBook, Google Docs, and the user's own Git repository.
-
-That is the wrong fight for this product. Technical users already have a home for documents. The switching cost is high. A workspace also pulls the architecture toward permanent document storage, which conflicts with the local-first privacy position. The decision is [ADR-010](decisions/ADR-010-processing-layer.md).
-
-## Product-hypothesis check
-
-The original last-mile problem is real, but its existence does not by itself mean a standalone market. The competitive check showed a mature category of free Markdown, PDF, and Mermaid tools with a large set of editor and publishing features. That sharply reduced the value of continuing a renderer-feature race.
-
-The processing layer / Compiler was a stronger hypothesis than a workspace, and it remained a hypothesis: the project did not get enough external confirmation that users would switch and pay for an AI transformation on top of LLMs and local workflows they already have.
-
-That produced the stop criterion: do not build the next layer only because it is architecturally interesting. See [PDR-001](decisions/PDR-001-product-freeze.md).
-
-## Strategic turn
-
-The decision:
-
-> Do not own the document. Own the transformation.
-
-DocCompile should not compete for the place where documents live. It should compete for the moment when raw source material becomes a correct professional artifact.
-
-Possible persistence, inputs, and outputs stay where the user already works: local files, portable packs, Git repositories, a CLI, downloads, and later APIs and integrations.
-
-The interesting engineering problem is not calling an LLM. It is building a controlled compilation system around that call: contracts, evidence, validation, repair, cost bounds, and measurable quality of the transformation.
-
-## Final product conclusion
-
-The last turn is not a new feature. It is a stop on further investment.
-
-For the next solo product, the sequence has to start by showing that the market will pay, not by building a contour that is ready to operate.
+A meeting transcript often mixes decisions, options the team considered, and open questions. To turn it into an architecture decision record (ADR) or a requirements specification, the analyst has to organize the material and check the wording against the transcript. DocCompile helps turn the draft into structured Markdown. The analyst reviews the result against the source and decides which changes to accept before publishing.

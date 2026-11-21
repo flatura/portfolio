@@ -1,91 +1,32 @@
 # Итог, заморозка и демонстрация
 
-## Статус на момент заморозки
+## Результат проекта
 
-DocCompile доведён до уровня working SaaS / architecture case. Активная feature-разработка остановлена после конкурентной проверки и переоценки product differentiation. Запись решения — [PDR-001](decisions/PDR-001-product-freeze.md).
+DocCompile доведён до работающей SaaS-системы. Она совмещает локальную публикацию Markdown в PDF и серверные AI-преобразования для ADR, спецификаций требований, System Design и резюме. Серверный контур включает аутентификацию и роли, кредиты и биллинг, историю задач и управление версиями промптов.
 
-Реализованный фундамент:
+## Решение о заморозке
 
-* Markdown / GFM renderer;
-* Mermaid и архитектурные иконки;
-* профессиональные темы, изображения/ассеты, печатная вёрстка и PDF;
-* local-first browser workflow;
-* CloudFront + private S3 / OAC;
-* Terraform и GitHub Actions с OIDC;
-* Cognito authentication и RBAC USER / ADMIN / SUPER_ADMIN;
-* административная control plane;
-* runtime-конфигурация и versioned prompts с publish / rollback;
-* AI-трансформации для ADR, Requirements, System Design и Resume / CV;
-* credits / cost controls;
-* Paddle billing contour;
-* история трансформаций / административная наблюдаемость.
+Конкурентный анализ показал, что зрелые бесплатные инструменты уже покрывают значительную часть сценариев редактирования и публикации Markdown. Продуктовая гипотеза сместилась к контролируемому преобразованию черновиков в документы. Готовность пользователей перейти на DocCompile, платить и возвращаться к нему за следующими документами осталась неподтверждённой. Сравнительное преимущество перед связкой «LLM + промпт + привычные инструменты» также не было подтверждено. Разработку новых функций остановили. См. [PDR-001](decisions/PDR-001-product-freeze.md).
 
-Точный production state отдельных интеграций следует подтверждать по продуктовому репозиторию.
+## Архитектурная проработка
 
-## Исследовано, но сознательно не реализовано
+На стадии проектирования остались три направления:
 
-Следующие направления были спроектированы достаточно глубоко, но после продуктовой переоценки не являются активным roadmap:
+- **Контролируемое преобразование.** Универсальный Harness на Step Functions, контракты результата, привязка утверждений к исходнику и ограниченный цикл исправлений. Пользовательский шаблон задаёт структуру документа в пределах контракта.
+- **Работа с документами.** Согласованные пакеты из одного исходника, точечные обновления существующих документов и передача результатов в Git / CLI.
+- **Детерминированная публикация.** Отдельные обработчики в ECS Fargate для задач, выходящих за лимиты Lambda.
 
-| Направление | Архитектурная идея | Статус |
-|---|---|---|
-| Transformation Harness | generic bounded workflow вместо orchestration per Compiler | Design explored |
-| Artifact Contract | явный success / warning / fail contract | Design explored |
-| Evidence / Canonical Facts | grounding и provenance | Design explored |
-| Step Functions workflow | generate → validate → verify → repair | Design explored |
-| Custom Compiler specification | отделить invariants от output template | Design explored |
-| Git / CLI sinks | вернуть результат в существующий docs-as-code workflow | Design explored |
-| Situations | согласованные multi-artifact packs | Design explored |
-| Patch Compile | brownfield update вместо полной регенерации | Design explored |
-| ECS / deterministic publishing | специализированный compute при необходимости | Design explored |
+## Демонстрация
 
-Причина остановки — не техническая невозможность. Следующий слой не получил достаточного продуктового основания.
+| Материал | Что показывает |
+|---|---|
+| `editor_main.png` | Редактирование Markdown и локальный предпросмотр |
+| `mermaid_document.png` | Архитектурную диаграмму Mermaid в оформленном документе |
+| `transformation_before_after.png` | Исходный черновик и результат AI-преобразования |
+| `admin_history.png` | Историю задач и административный мониторинг |
 
-## Почему roadmap заморожен
+Дополнительный формат — короткий GIF от черновика до экспорта PDF. Диаграммы системы доступны в разделе [«Архитектура и интеграции»](06-architecture-and-integrations.md).
 
-Конкурентная проверка показала, что renderer/editor-функции — зрелая commodity-категория. Продолжение разработки означало бы гонку feature parity.
+## Критерий возобновления
 
-AI transformation оставалась потенциальным differentiator, но проект не получил достаточного подтверждения ключевых коммерческих вопросов:
-
-```text
-Will users switch?
-Will they pay?
-Will they return for the second and tenth document?
-Is the controlled transformation materially better
-than an LLM + prompt + existing tools?
-```
-
-Без этих ответов новый infrastructure/AI epic увеличивал бы sunk cost, а не доказанную ценность.
-
-## Скриншоты и демо
-
-Рекомендуемый финальный набор:
-
-* `editor_main.png` — основной interface;
-* `mermaid_document.png` — Markdown + architecture diagram + professional rendering;
-* `transformation_before_after.png` — сырой input vs AI-transformed artifact;
-* `admin_history.png` — transformation history / control plane;
-* при наличии — один короткий end-to-end GIF: source → transform → render → PDF.
-
-Архитектурные диаграммы остаются docs-as-code в `06-architecture-and-integrations.md`.
-
-## Что демонстрирует проект
-
-DocCompile демонстрирует способность:
-
-* пройти от проблемы и требований до working production system;
-* совместить local-first frontend и serverless SaaS backend;
-* спроектировать identity, authorization, AI jobs, billing, runtime configuration, privacy и cost controls;
-* принимать архитектурные решения с явными trade-offs и triggers for reconsideration;
-* использовать LLM как контролируемый компонент системы, а не считать модель самой системой;
-* спроектировать следующую архитектурную ступень и сознательно не реализовать её без подтверждённой ценности;
-* остановить дальнейшие инвестиции после конкурентной проверки вместо продолжения разработки из-за sunk cost.
-
-## Критерий разморозки
-
-Проект не возвращается в активную разработку из-за новой идеи или интересной технологии.
-
-Разморозка оправдана только при внешнем сигнале:
-
-> конкретный пользователь или организация имеет повторяемую проблему, существующие инструменты её не закрывают, и есть наблюдаемая готовность платить за controlled document transformation / compilation.
-
-До такого сигнала проект считается завершённым портфолио-кейсом.
+Проект завершён как портфолио-кейс. Разработку имеет смысл возобновить при внешнем сигнале спроса — конкретный пользователь или организация регулярно готовит документы, существующие инструменты не закрывают этот сценарий, а готовность платить за контролируемое преобразование подтверждена действиями.

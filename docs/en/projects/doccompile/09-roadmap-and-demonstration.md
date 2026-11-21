@@ -1,91 +1,32 @@
-# Outcome, freeze, and demonstration
+# Project Outcome, Freeze, and Demo
 
-## Status at the freeze
+## Project Outcome
 
-DocCompile reached a working SaaS and architecture case. Active feature development stopped after a competitive check and a re-evaluation of product differentiation. The decision record is [PDR-001](decisions/PDR-001-product-freeze.md).
+DocCompile reached the stage of a working SaaS application. It combines local Markdown-to-PDF publishing with server-side AI transformations for ADRs, requirements specifications, system design documents, and résumés. The backend handles authentication and roles, credits and billing, job history, and prompt version management.
 
-The implemented foundation:
+## Decision to Freeze Development
 
-* Markdown / GFM renderer;
-* Mermaid and architecture icons;
-* professional themes, images and assets, print layout, and PDF;
-* a local-first browser workflow;
-* CloudFront + private S3 / OAC;
-* Terraform and GitHub Actions with OIDC;
-* Cognito authentication and RBAC: USER / ADMIN / SUPER_ADMIN;
-* an administrative control plane;
-* runtime configuration and versioned prompts with publish / rollback;
-* AI transformations for ADR, requirements, System Design, and Resume / CV;
-* credits and cost controls;
-* a Paddle billing contour;
-* transformation history and administrative observability.
+Competitive research showed that mature free tools already cover much of the Markdown editing and publishing workflow. The product hypothesis shifted toward controlled transformation of rough drafts into documents. Users' willingness to switch to DocCompile, pay for it, and return for subsequent documents remained unproven. The project also lacked evidence of a meaningful advantage over combining an LLM, a prompt, and familiar tools. Feature development stopped. See [PDR-001](decisions/PDR-001-product-freeze.md).
 
-The exact production state of individual integrations should be confirmed in the product repository. This pack was checked against `flatura/doc_forge` at `c67b4a7` (2026-09-15).
+## Architecture Design
 
-## Explored and deliberately not built
+Three areas remained at the design stage:
 
-The following directions were designed in some depth. After the product re-evaluation they are not an active roadmap:
+- **Controlled transformation.** A shared Harness orchestrated by Step Functions, output contracts, links from claims to source evidence, and bounded correction loops. Custom templates define document structure within the contract.
+- **Document workflows.** Consistent document packs from one source, targeted updates to existing documents, and output delivery to Git or CLI workflows.
+- **Deterministic publishing.** Dedicated ECS Fargate workers for publishing workloads beyond Lambda's limits.
 
-| Direction | Architectural idea | Status |
-|---|---|---|
-| Transformation Harness | A generic bounded workflow instead of per-Compiler orchestration | Design explored. [ADR-009](decisions/ADR-009-harness.md) |
-| Artifact Contract | An explicit success / warning / fail contract | Design explored |
-| Evidence / canonical facts | Grounding and provenance | Design explored |
-| Step Functions workflow | generate, then validate, then verify, then repair | Design explored. Not in Terraform |
-| Custom Compiler specification | Separate invariants from the output template | Design explored |
-| Git / CLI sinks | Return the result to an existing docs-as-code workflow | Design explored. [ADR-010](decisions/ADR-010-processing-layer.md) |
-| Situations | Consistent multi-artifact packs | Design explored |
-| Patch Compile | A brownfield update instead of full regeneration | Design explored |
-| ECS / deterministic publishing | Specialized compute when needed | Design explored. Not in Terraform |
+## Demo
 
-The stop is not a technical impossibility. The next layer did not get a sufficient product basis.
+| Material | What it shows |
+|---|---|
+| `editor_main.png` | Markdown editing and local preview |
+| `mermaid_document.png` | A Mermaid architecture diagram in a styled document |
+| `transformation_before_after.png` | The original draft and the AI-transformed result |
+| `admin_history.png` | Job history and administrative monitoring |
 
-## Why the roadmap is frozen
+An optional short GIF can show the full workflow from draft to PDF export. System diagrams are available in [Architecture and Integrations](06-architecture-and-integrations.md).
 
-The competitive check showed that renderer and editor features are a mature category already covered by free tools. Continuing development would have been a feature-parity race.
+## Criteria for Resuming Development
 
-AI transformation remained a possible differentiator, and the project did not get enough confirmation of the commercial questions:
-
-```text
-Will users switch?
-Will they pay?
-Will they return for the second and tenth document?
-Is the controlled transformation materially better
-than an LLM + prompt + existing tools?
-```
-
-Without those answers, a new infrastructure or AI epic would have increased sunk cost, not proved value.
-
-## Screenshots and demo
-
-Recommended final set:
-
-* `editor_main.png` — the main interface;
-* `mermaid_document.png` — Markdown, an architecture diagram, and professional rendering;
-* `transformation_before_after.png` — raw input versus the AI-transformed artifact;
-* `admin_history.png` — transformation history and the control plane;
-* if one exists — a short end-to-end GIF: source, transform, render, PDF.
-
-Architecture diagrams stay docs-as-code in [Architecture and integrations](06-architecture-and-integrations.md).
-
-## What the project demonstrates
-
-DocCompile demonstrates the ability to:
-
-* go from a problem and requirements to a working deployed system;
-* combine a local-first frontend and a serverless SaaS backend;
-* design identity, authorization, AI jobs, billing, runtime configuration, privacy, and cost controls;
-* record architectural decisions with explicit trade-offs and conditions for revisiting them;
-* use an LLM as a controlled component of the system, rather than treat the model as the system;
-* design the next architectural step and deliberately not implement it without confirmed value;
-* stop further investment after a competitive check instead of continuing because of sunk cost.
-
-## Unfreeze criterion
-
-The project does not return to active development because of a new idea or an interesting technology.
-
-Unfreezing is justified only by an external signal:
-
-> a specific user or organization has a repeated problem, existing tools do not cover it, and there is an observable willingness to pay for controlled document transformation / compilation.
-
-Until that signal, the project is a finished portfolio case.
+The project is complete as a portfolio case study. Development would resume when a specific user or organization has a recurring document preparation workflow that existing tools do not adequately support and demonstrates willingness to pay for controlled transformation.

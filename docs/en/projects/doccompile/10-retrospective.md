@@ -1,120 +1,17 @@
-# DocCompile retrospective
+# DocCompile Retrospective
 
-## Starting hypothesis
+## Hypothesis and Outcome
 
-DocCompile started as a way to remove the last manual mile:
+I built DocCompile to remove the manual formatting step between a Markdown draft and a shareable PDF. The project grew into a working SaaS application with local publishing, asynchronous AI transformations, versioned prompts, and usage-based billing.
 
-```text
-Markdown / LLM output
-→ Mermaid / architecture assets
-→ professional layout
-→ PDF
-```
+I used DocCompile in my own work, which made the problem easy to test firsthand. The size of the external market was still unknown.
 
-The problem existed and was clear to the author. That made dogfooding easy, and it also created the risk of confusing a personal need with a large enough external market.
+## Why I Stopped
 
-## What worked
+Late competitive research showed that mature free tools already covered much of the Markdown editing and publishing workflow. Controlled AI transformation was a potential differentiator, but I had insufficient evidence that users would switch, pay, return for subsequent documents, or that I could reliably reach them.
 
-The project stopped being a demo and reached a full SaaS contour:
+AI-assisted development made each new feature easier to build. I used that speed to resolve technical uncertainty while leaving the market questions open. I stopped before implementing the proposed Harness, which would have added output contracts, source traceability, validation, and bounded correction.
 
-- local-first publishing;
-- AWS serverless infrastructure;
-- authentication and RBAC;
-- an admin control plane;
-- versioned runtime prompts;
-- asynchronous AI transformations;
-- credits and cost limits;
-- a Paddle billing contour;
-- Terraform and CI/CD.
+## What I Would Do Differently
 
-From an engineering point of view, the hypothesis was taken much further than a usual pet project.
-
-## What changed the assessment
-
-A late competitive check showed mature free tools covering most of the renderer and editor problem space. Adding one more editor capability stopped being evidence of value.
-
-The next hypothesis, a controlled AI document transformation, was architecturally stronger and still commercially unchecked.
-
-A gap appeared:
-
-```text
-technical confidence       high
-architecture depth         high
-implementation speed       high
-
-validated differentiation  low
-switching evidence         low
-willingness to pay         unproven
-distribution               unproven
-```
-
-That was the basis for stopping further development. The record is [PDR-001](decisions/PDR-001-product-freeze.md).
-
-## Process error
-
-The main error was not the choice of Markdown or AWS, and not a particular architectural decision.
-
-The error was lowering technical uncertainty too early and market uncertainty too late.
-
-AI-assisted coding made the next epic cheap, psychologically and technically. Each next step therefore looked rational:
-
-```text
-renderer works
-→ add Mermaid
-→ add assets
-→ add PDF
-→ add auth
-→ add AI
-→ add credits
-→ add billing
-→ design the Harness
-```
-
-Accumulated capability does not replace evidence of demand.
-
-## Main entrepreneurial conclusion
-
-For the next solo product the order has to be different:
-
-```text
-problem
-→ alternatives
-→ target users
-→ switching evidence
-→ a manual or ugly solution
-→ repeated use
-→ willingness to pay
-→ the smallest product
-→ architecture proportional to proved demand
-```
-
-Not the reverse.
-
-## Main architectural conclusion
-
-An architect is responsible for more than the possibility of evolving the system.
-
-The architect also has to see the moment when evolving the system is no longer the right investment.
-
-In DocCompile the next architecture was clear: Artifact Contracts, an evidence model, deterministic validation, semantic verification, bounded repair, and Step Functions orchestration.
-
-The decision not to build it is the same kind of architectural choice as using Cognito instead of custom authentication, or SQS instead of a synchronous long-running request. [ADR-009](decisions/ADR-009-harness.md) keeps the direction. It does not claim the layer was built.
-
-## What remains valuable
-
-The project remains a strong portfolio case because it shows:
-
-- requirements, then architecture, then implementation, then a deployed contour;
-- the client-side and server-side boundary;
-- identity, authorization, and billing as separate concerns;
-- the async job lifecycle;
-- runtime configuration and rollback;
-- the economics of variable-cost AI;
-- privacy and security trade-offs;
-- reproducible infrastructure;
-- a product turn;
-- a stop decision.
-
-The final lesson:
-
-> Cheap code makes product judgment more important, not less.
+For the next solo product, I would start with a specific user group and the alternatives they already use. I would deliver the result manually, then look for evidence that users would switch, return, and pay. Those signals would determine what to automate and how much architecture to build.
