@@ -32,6 +32,8 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 -   __DocCompile__
 
+    ![DocCompile interface](../assets/doccompile/collage.png){ loading=lazy .off-glb }
+
     SaaS for compiling professional artifacts from Markdown, with local-first rendering and credit-metered AI transformations.
 
     Founder: product owner, system architect, and implementation owner.
@@ -41,13 +43,13 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
     [Case study](projects/doccompile/index.md) · [Live](https://doccompile.com)
 
--   __ProcLoom / TickFlow__
+-   __ProcLoom__
 
-    Platform for authoring, running, sharing, and embedding executable procedures.
+    Platform for authoring, running, sharing, and embedding executable procedures, based on timers.
 
     Author of the concept; systems analyst and architect of the specification-driven product.
 
-    procedures as code, DSL, web runtime
+    procedure as code, DSL, web runtime, AWS serverless, AI agentic SDLC
     { .home-tags }
 
     [Live](https://procloom.app)
