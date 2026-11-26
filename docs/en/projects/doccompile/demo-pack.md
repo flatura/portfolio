@@ -4,12 +4,12 @@ This page assembles sections for demos and stakeholder presentations: overview, 
 
 ## Contents
 
-- [Summary](#summary)
 - [Overview](#overview)
+- [Overview](#overview_1)
 - [Role and Responsibilities](#role-and-responsibilities)
 - [Architecture and Integrations](#architecture-and-integrations)
 - [Decisions, Trade-offs, and Risks](#decisions-trade-offs-and-risks)
-- [Outcome, freeze, and demonstration](#outcome-freeze-and-demonstration)
+- [Project Outcome, Freeze, and Demo](#project-outcome-freeze-and-demo)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 {% include-markdown "./01-overview.md" heading-offset=1 %}

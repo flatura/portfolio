@@ -4,8 +4,8 @@ This page is assembled from compact project documentation sections. Individual s
 
 ## Contents
 
-- [Summary](#summary)
 - [Overview](#overview)
+- [Overview](#overview_1)
 - [Context and Problem](#context-and-problem)
 - [Goals, Requirements, and Constraints](#goals-requirements-and-constraints)
 - [Role and Responsibilities](#role-and-responsibilities)
@@ -13,7 +13,7 @@ This page is assembled from compact project documentation sections. Individual s
 - [Architecture and Integrations](#architecture-and-integrations)
 - [Security, Quality, and Operations](#security-quality-and-operations)
 - [Decisions, Trade-offs, and Risks](#decisions-trade-offs-and-risks)
-- [Outcome, freeze, and demonstration](#outcome-freeze-and-demonstration)
+- [Project Outcome, Freeze, and Demo](#project-outcome-freeze-and-demo)
 - [Decision catalog](#decision-catalog)
 
 {% include-markdown "./summary.md" heading-offset=1 %}

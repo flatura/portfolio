@@ -4,7 +4,7 @@ This page assembles sections relevant to architecture review: goals, requirement
 
 ## Contents
 
-- [Summary](#summary)
+- [Overview](#overview)
 - [Goals, Requirements, and Constraints](#goals-requirements-and-constraints)
 - [System Model](#system-model)
 - [Architecture and Integrations](#architecture-and-integrations)

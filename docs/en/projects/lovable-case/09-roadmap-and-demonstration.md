@@ -64,16 +64,9 @@ The project was delivered in five stages:
 
 ### Storefront interface (unchanged)
 
-#### Before
 <figure markdown>
 ![UI_7](../../../assets/lovable_01/shop_ui_before.png)
 <figcaption>Piece before</figcaption>
-</figure>
-
-#### After
-<figure markdown>
-![UI_8](../../../assets/lovable_01/shop_ui_after.png)
-<figcaption>Piece (added video)</figcaption>
 </figure>
 
 ### Admin - Motifs

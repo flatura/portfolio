@@ -4,7 +4,7 @@ This page assembles sections relevant to a software requirements specification: 
 
 ## Contents
 
-- [Summary](#summary)
+- [Overview](#overview)
 - [Context and Problem](#context-and-problem)
 - [Goals, Requirements, and Constraints](#goals-requirements-and-constraints)
 - [Role and Responsibilities](#role-and-responsibilities)

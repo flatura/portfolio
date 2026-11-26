@@ -56,16 +56,9 @@
 </figure>
 
 ### Интерфейс витрины
-#### До
 <figure markdown>
 ![UI_7](../../../assets/lovable_01/shop_ui_before.png)
 <figcaption>Изделие до</figcaption>
-</figure>
-
-#### После
-<figure markdown>
-![UI_8](../../../assets/lovable_01/shop_ui_after.png)
-<figcaption>Изделие после (добавлено видео)</figcaption>
 </figure>
 
 ### Админка - Сюжеты
