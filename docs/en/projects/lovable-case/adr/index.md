@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Portfolio ADR index for Atelier Natura. These records summarize decisions evidenced in source and in the delivery files. They do not invent a design meeting that the repository does not contain.
+Portfolio ADR index for "Watercolor on Pearl". These records summarize decisions evidenced in source and in the delivery files. They do not invent a design meeting that the repository does not contain.
 
 Related sections: [Role and Responsibilities](../04-role-and-responsibilities.md), [Decisions, Trade-offs, and Risks](../08-decisions-trade-offs-and-risks.md).
 

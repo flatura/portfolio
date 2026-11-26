@@ -1,4 +1,4 @@
-# Atelier Natura — SRS pack
+# "Watercolor on Pearl" Lovable Case -  SRS pack
 
 This page assembles sections relevant to a software requirements specification: context and problem through security, quality, and operations.
 

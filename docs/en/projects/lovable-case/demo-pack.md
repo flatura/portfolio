@@ -1,4 +1,4 @@
-# Atelier Natura — demo pack
+# "Watercolor on Pearl" Lovable Case - demo pack
 
 This page assembles sections relevant to demos and stakeholder presentations: overview, role, architecture, decisions, roadmap, and demonstration.
 

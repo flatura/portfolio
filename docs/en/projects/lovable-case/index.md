@@ -1,4 +1,4 @@
-# Atelier Natura
+# "Watercolor on Pearl" Lovable Case
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 
