@@ -17,9 +17,9 @@
 
 <div class="grid cards home-projects" markdown>
 
--   ![Глобальная карта Linnata с поиском растений и участками коллекции](../assets/botanical/map.png){ loading=lazy .off-glb }
+-   __Linnata__
 
-    __Linnata__
+    ![Глобальная карта Linnata с поиском растений и участками коллекции](../assets/botanical/map.png){ loading=lazy .off-glb }
 
     B2B-платформа для живых ботанических коллекций: научная таксономия, коллекции на карте, обмен коллекциями.
 
@@ -54,7 +54,7 @@
     procedure as code, DSL, web runtime, AWS serverless, AI agentic SDLC
     { .home-tags }
 
-    [Сайт](https://procloom.app)
+    [Кейс](projects/procloom/index.md) · [Сайт](https://procloom.app)
 
 -   __Watercolor on Pearl__
 
