@@ -55,131 +55,22 @@ plugins:
           nav:
             - Главная: index.md
             - Подход и услуги: services.md
-            - Ключевые проекты:
-                - Платформа для ботанических садов (SaaS):
-                    - projects/botanical/index.md
-                    - Архитектура и интеграции: projects/botanical/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/botanical/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/botanical/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/botanical/all-in-one.md
-                    - Архитектурное ревью: projects/botanical/architecture-review.md
-                - DocCompile:
-                    - projects/doccompile/index.md
-                    - Архитектура и интеграции: projects/doccompile/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/doccompile/08-decisions-trade-offs-and-risks.md
-                    - Каталог решений:
-                        - projects/doccompile/decisions/index.md
-                        - ADR-001 Markdown: projects/doccompile/decisions/ADR-001-markdown-source.md
-                        - ADR-002 Рендеринг в браузере: projects/doccompile/decisions/ADR-002-client-side-rendering.md
-                        - ADR-003 Serverless: projects/doccompile/decisions/ADR-003-serverless.md
-                        - ADR-004 AWS: projects/doccompile/decisions/ADR-004-aws.md
-                        - ADR-005 Terraform: projects/doccompile/decisions/ADR-005-terraform.md
-                        - ADR-006 Cognito: projects/doccompile/decisions/ADR-006-cognito.md
-                        - ADR-007 Кредиты: projects/doccompile/decisions/ADR-007-credits.md
-                        - ADR-008 Промпты: projects/doccompile/decisions/ADR-008-runtime-prompts.md
-                        - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
-                        - ADR-010 Слой обработки: projects/doccompile/decisions/ADR-010-processing-layer.md
-                        - PDR-001 Заморозка: projects/doccompile/decisions/PDR-001-product-freeze.md
-                    - Итог, заморозка и демонстрация: projects/doccompile/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/doccompile/all-in-one.md
-                    - Архитектурное ревью: projects/doccompile/architecture-review.md
-                - ProcLoom:
-                    - Каталог решений:
-                        - projects/procloom/adr/index.md
-                        - ADR-001 Нет backend: projects/procloom/adr/ADR-001-no-always-on-backend.md
-                        - ADR-002 Статическая доставка AWS: projects/procloom/adr/ADR-002-aws-static-delivery.md
-                        - ADR-003 Terraform: projects/procloom/adr/ADR-003-terraform.md
-                        - ADR-004 Исполнение в браузере: projects/procloom/adr/ADR-004-browser-execution.md
-                        - ADR-005 Ограниченный DSL: projects/procloom/adr/ADR-005-bounded-dsl.md
-                        - ADR-006 Сетевые возможности: projects/procloom/adr/ADR-006-network-capabilities.md
-                        - ADR-007 IndexedDB: projects/procloom/adr/ADR-007-indexeddb-state.md
-                        - ADR-008 Вкладки: projects/procloom/adr/ADR-008-cross-tab-effects.md
-                        - ADR-009 Звук: projects/procloom/adr/ADR-009-notification-audio.md
-                        - ADR-010 Фрагмент URL: projects/procloom/adr/ADR-010-url-sharing.md
-                        - ADR-011 Переносимые файлы: projects/procloom/adr/ADR-011-portable-files.md
-                        - ADR-012 iframe: projects/procloom/adr/ADR-012-iframe-embed.md
-                        - ADR-013 DSL и IR: projects/procloom/adr/ADR-013-dsl-ast-ir.md
-                        - ADR-014 Неизменяемый снимок: projects/procloom/adr/ADR-014-immutable-snapshot.md
-                        - ADR-015 Время и восстановление: projects/procloom/adr/ADR-015-time-and-recovery.md
-                        - ADR-016 PWA офлайн: projects/procloom/adr/ADR-016-pwa-offline-shell.md
-                        - ADR-017 Ядро TypeScript: projects/procloom/adr/ADR-017-modular-typescript-core.md
-                        - ADR-018 Недоверенный ввод: projects/procloom/adr/ADR-018-untrusted-input.md
-                        - ADR-019 Телеметрия: projects/procloom/adr/ADR-019-product-telemetry.md
-                        - ADR-020 OIDC: projects/procloom/adr/ADR-020-oidc-deployment.md
-                        - ADR-021 Совместимость состояния: projects/procloom/adr/ADR-021-state-compatibility.md
-                        - ADR-022 Календарь: projects/procloom/adr/ADR-022-calendar-semantics.md
-                        - ADR-023 Параллельные ветви: projects/procloom/adr/ADR-023-parallel-target.md
-                        - ADR-024 Секреты: projects/procloom/adr/ADR-024-runtime-secret-bindings.md
-                        - ADR-025 Hosted Runtime: projects/procloom/adr/ADR-025-hosted-runtime-hypothesis.md
-                        - ADR-026 Версии процедуры: projects/procloom/adr/ADR-026-procedure-versioning.md
-                        - PDR-001 Граница продукта: projects/procloom/adr/PDR-001-product-boundary.md
-                        - PDR-002 Открытое ядро: projects/procloom/adr/PDR-002-open-core-boundary.md
-                        - Оценка: projects/procloom/adr/assessment-and-verification-ru.md
-                - Watercolor on Pearl:
-                    - projects/lovable-case/index.md
-                    - Архитектура и интеграции: projects/lovable-case/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/lovable-case/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/lovable-case/09-roadmap-and-demonstration.md
-                    - Каталог решений:
-                        - projects/lovable-case/adr/index.md
-                        - ADR-001 Журналы только на добавление: projects/lovable-case/adr/adr-001-append-only-ledgers.md
-                        - ADR-002 Расчёты в USD: projects/lovable-case/adr/adr-002-usd-settlement.md
-                        - ADR-003 Справочные курсы: projects/lovable-case/adr/adr-003-internal-fx-reference-rates.md
-                    - Всё вместе: projects/lovable-case/all-in-one.md
-                    - Архитектурное ревью: projects/lovable-case/architecture-review.md
-                - AI Operational Intelligence Prototype:
-                    - projects/ai_oip/index.md
-                    - Архитектура и интеграции: projects/ai_oip/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/ai_oip/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/ai_oip/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/ai_oip/all-in-one.md
-                    - Архитектурное ревью: projects/ai_oip/architecture-review.md
+            - Избранные проекты:
+                - Watercolor on Pearl: projects/lovable-case/index.md
+                - Linnata: projects/botanical/index.md
+                - DocCompile: projects/doccompile/index.md
+                - ProcLoom: projects/procloom/index.md
             - Корпоративный опыт:
-                - FMCG ML Прогнозатор / Планировщик: projects/fmcg_forecaster_planner.md
-                - ГИС ж/д-логистика:
-                    - projects/enterprise_gis/index.md
-                    - Архитектура и интеграции: projects/enterprise_gis/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/enterprise_gis/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/enterprise_gis/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/enterprise_gis/all-in-one.md
-                    - Архитектурное ревью: projects/enterprise_gis/architecture-review.md
-                - Система целеполагания:
-                    - projects/fastmbo/index.md
-                    - Архитектура и интеграции: projects/fastmbo/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/fastmbo/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/fastmbo/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/fastmbo/all-in-one.md
-                    - Архитектурное ревью: projects/fastmbo/architecture-review.md
-            - Внутренние инициативы:
-                - AWS Audio Transcriber:
-                    - projects/serverless_transcriber/index.md
-                    - Архитектура и интеграции: projects/serverless_transcriber/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/serverless_transcriber/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/serverless_transcriber/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/serverless_transcriber/all-in-one.md
-                    - Архитектурное ревью: projects/serverless_transcriber/architecture-review.md
-                - PolylineMechanic:
-                    - projects/polyline-mechanic/index.md
-                    - Архитектура и интеграции: projects/polyline-mechanic/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/polyline-mechanic/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/polyline-mechanic/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/polyline-mechanic/all-in-one.md
-                    - Архитектурное ревью: projects/polyline-mechanic/architecture-review.md
-                - GraphMechanic:
-                    - projects/graph-mechanic/index.md
-                    - Архитектура и интеграции: projects/graph-mechanic/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/graph-mechanic/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/graph-mechanic/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/graph-mechanic/all-in-one.md
-                    - Архитектурное ревью: projects/graph-mechanic/architecture-review.md
+                - ГИС железнодорожной логистики: projects/enterprise_gis/index.md
+                - Прогнозирование спроса и планирование FMCG: projects/fmcg_forecaster_planner.md
+                - FastMBO: projects/fastmbo/index.md
+            - Инструменты и эксперименты:
+                - AI Operational Intelligence PoC: projects/ai_oip/index.md
+                - AWS Audio Transcriber: projects/serverless_transcriber/index.md
+                - PolylineMechanic: projects/polyline-mechanic/index.md
                 - DocsAnalyzer: projects/docsanalyzer.md
-                - ExpendIt:
-                    - projects/expendit/index.md
-                    - Архитектура и интеграции: projects/expendit/06-architecture-and-integrations.md
-                    - Решения, компромиссы и риски: projects/expendit/08-decisions-trade-offs-and-risks.md
-                    - Дорожная карта и демонстрация: projects/expendit/09-roadmap-and-demonstration.md
-                    - Всё вместе: projects/expendit/all-in-one.md
-                    - Архитектурное ревью: projects/expendit/architecture-review.md
+                - GraphMechanic (концепция): projects/graph-mechanic/index.md
+                - ExpendIt (исторический прототип): projects/expendit/index.md
 
   - search
   - minify:
@@ -190,131 +81,22 @@ plugins:
 nav:
   - Home: index.md
   - Approach & Services: services.md
-  - Key Projects:
-      - Botanical SaaS:
-          - projects/botanical/index.md
-          - Architecture and Integrations: projects/botanical/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/botanical/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/botanical/09-roadmap-and-demonstration.md
-          - All-in-one: projects/botanical/all-in-one.md
-          - Architecture review: projects/botanical/architecture-review.md
-      - DocCompile:
-          - projects/doccompile/index.md
-          - Architecture and Integrations: projects/doccompile/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/doccompile/08-decisions-trade-offs-and-risks.md
-          - Decision records:
-              - projects/doccompile/decisions/index.md
-              - ADR-001 Markdown: projects/doccompile/decisions/ADR-001-markdown-source.md
-              - ADR-002 Browser rendering: projects/doccompile/decisions/ADR-002-client-side-rendering.md
-              - ADR-003 Serverless: projects/doccompile/decisions/ADR-003-serverless.md
-              - ADR-004 AWS: projects/doccompile/decisions/ADR-004-aws.md
-              - ADR-005 Terraform: projects/doccompile/decisions/ADR-005-terraform.md
-              - ADR-006 Cognito: projects/doccompile/decisions/ADR-006-cognito.md
-              - ADR-007 Credits: projects/doccompile/decisions/ADR-007-credits.md
-              - ADR-008 Prompts: projects/doccompile/decisions/ADR-008-runtime-prompts.md
-              - ADR-009 Harness: projects/doccompile/decisions/ADR-009-harness.md
-              - ADR-010 Processing layer: projects/doccompile/decisions/ADR-010-processing-layer.md
-              - PDR-001 Product freeze: projects/doccompile/decisions/PDR-001-product-freeze.md
-          - Outcome, freeze, and demonstration: projects/doccompile/09-roadmap-and-demonstration.md
-          - All-in-one: projects/doccompile/all-in-one.md
-          - Architecture review: projects/doccompile/architecture-review.md
-      - ProcLoom:
-          - Decision records:
-              - projects/procloom/adr/index.md
-              - ADR-001 No always-on backend: projects/procloom/adr/ADR-001-no-always-on-backend.md
-              - ADR-002 AWS static delivery: projects/procloom/adr/ADR-002-aws-static-delivery.md
-              - ADR-003 Terraform: projects/procloom/adr/ADR-003-terraform.md
-              - ADR-004 Browser execution: projects/procloom/adr/ADR-004-browser-execution.md
-              - ADR-005 Bounded DSL: projects/procloom/adr/ADR-005-bounded-dsl.md
-              - ADR-006 Network capabilities: projects/procloom/adr/ADR-006-network-capabilities.md
-              - ADR-007 IndexedDB: projects/procloom/adr/ADR-007-indexeddb-state.md
-              - ADR-008 Cross-tab effects: projects/procloom/adr/ADR-008-cross-tab-effects.md
-              - ADR-009 Notification audio: projects/procloom/adr/ADR-009-notification-audio.md
-              - ADR-010 URL sharing: projects/procloom/adr/ADR-010-url-sharing.md
-              - ADR-011 Portable files: projects/procloom/adr/ADR-011-portable-files.md
-              - ADR-012 iframe embed: projects/procloom/adr/ADR-012-iframe-embed.md
-              - ADR-013 DSL and IR: projects/procloom/adr/ADR-013-dsl-ast-ir.md
-              - ADR-014 Immutable snapshot: projects/procloom/adr/ADR-014-immutable-snapshot.md
-              - ADR-015 Time and recovery: projects/procloom/adr/ADR-015-time-and-recovery.md
-              - ADR-016 PWA offline: projects/procloom/adr/ADR-016-pwa-offline-shell.md
-              - ADR-017 TypeScript core: projects/procloom/adr/ADR-017-modular-typescript-core.md
-              - ADR-018 Untrusted input: projects/procloom/adr/ADR-018-untrusted-input.md
-              - ADR-019 Telemetry: projects/procloom/adr/ADR-019-product-telemetry.md
-              - ADR-020 OIDC: projects/procloom/adr/ADR-020-oidc-deployment.md
-              - ADR-021 State compatibility: projects/procloom/adr/ADR-021-state-compatibility.md
-              - ADR-022 Calendar: projects/procloom/adr/ADR-022-calendar-semantics.md
-              - ADR-023 Parallel: projects/procloom/adr/ADR-023-parallel-target.md
-              - ADR-024 Secrets: projects/procloom/adr/ADR-024-runtime-secret-bindings.md
-              - ADR-025 Hosted runtime: projects/procloom/adr/ADR-025-hosted-runtime-hypothesis.md
-              - ADR-026 Versioning: projects/procloom/adr/ADR-026-procedure-versioning.md
-              - PDR-001 Product boundary: projects/procloom/adr/PDR-001-product-boundary.md
-              - PDR-002 Open core: projects/procloom/adr/PDR-002-open-core-boundary.md
-              - Assessment: projects/procloom/adr/assessment-and-verification-ru.md
-      - Watercolor on Pearl:
-          - projects/lovable-case/index.md
-          - Architecture and Integrations: projects/lovable-case/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/lovable-case/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/lovable-case/09-roadmap-and-demonstration.md
-          - Decision records:
-              - projects/lovable-case/adr/index.md
-              - ADR-001 Append-only ledgers: projects/lovable-case/adr/adr-001-append-only-ledgers.md
-              - ADR-002 USD settlement: projects/lovable-case/adr/adr-002-usd-settlement.md
-              - ADR-003 FX reference rates: projects/lovable-case/adr/adr-003-internal-fx-reference-rates.md
-          - All-in-one: projects/lovable-case/all-in-one.md
-          - Architecture review: projects/lovable-case/architecture-review.md
-      - AI Operational Intelligence Prototype:
-          - projects/ai_oip/index.md
-          - Architecture and Integrations: projects/ai_oip/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/ai_oip/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/ai_oip/09-roadmap-and-demonstration.md
-          - All-in-one: projects/ai_oip/all-in-one.md
-          - Architecture review: projects/ai_oip/architecture-review.md
+  - Selected Projects:
+      - Watercolor on Pearl: projects/lovable-case/index.md
+      - Linnata: projects/botanical/index.md
+      - DocCompile: projects/doccompile/index.md
+      - ProcLoom: projects/procloom/index.md
   - Enterprise Experience:
-      - FMCG ML Forecaster / Planner: projects/fmcg_forecaster_planner.md
-      - GIS train logistics:
-          - projects/enterprise_gis/index.md
-          - Architecture and Integrations: projects/enterprise_gis/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/enterprise_gis/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/enterprise_gis/09-roadmap-and-demonstration.md
-          - All-in-one: projects/enterprise_gis/all-in-one.md
-          - Architecture review: projects/enterprise_gis/architecture-review.md
-      - MBO KPI system:
-          - projects/fastmbo/index.md
-          - Architecture and Integrations: projects/fastmbo/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/fastmbo/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/fastmbo/09-roadmap-and-demonstration.md
-          - All-in-one: projects/fastmbo/all-in-one.md
-          - Architecture review: projects/fastmbo/architecture-review.md
-  - Internal Initiatives:
-      - AWS Audio Transcriber:
-          - projects/serverless_transcriber/index.md
-          - Architecture and Integrations: projects/serverless_transcriber/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/serverless_transcriber/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/serverless_transcriber/09-roadmap-and-demonstration.md
-          - All-in-one: projects/serverless_transcriber/all-in-one.md
-          - Architecture review: projects/serverless_transcriber/architecture-review.md
-      - PolylineMechanic:
-          - projects/polyline-mechanic/index.md
-          - Architecture and Integrations: projects/polyline-mechanic/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/polyline-mechanic/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/polyline-mechanic/09-roadmap-and-demonstration.md
-          - All-in-one: projects/polyline-mechanic/all-in-one.md
-          - Architecture review: projects/polyline-mechanic/architecture-review.md
-      - GraphMechanic:
-          - projects/graph-mechanic/index.md
-          - Architecture and Integrations: projects/graph-mechanic/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/graph-mechanic/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/graph-mechanic/09-roadmap-and-demonstration.md
-          - All-in-one: projects/graph-mechanic/all-in-one.md
-          - Architecture review: projects/graph-mechanic/architecture-review.md
+      - Railway GIS: projects/enterprise_gis/index.md
+      - FMCG Forecasting & Planning: projects/fmcg_forecaster_planner.md
+      - FastMBO: projects/fastmbo/index.md
+  - Tools & Experiments:
+      - AI Operational Intelligence PoC: projects/ai_oip/index.md
+      - AWS Audio Transcriber: projects/serverless_transcriber/index.md
+      - PolylineMechanic: projects/polyline-mechanic/index.md
       - DocsAnalyzer: projects/docsanalyzer.md
-      - ExpendIt:
-          - projects/expendit/index.md
-          - Architecture and Integrations: projects/expendit/06-architecture-and-integrations.md
-          - Decisions, Trade-offs, and Risks: projects/expendit/08-decisions-trade-offs-and-risks.md
-          - Roadmap and Demonstration: projects/expendit/09-roadmap-and-demonstration.md
-          - All-in-one: projects/expendit/all-in-one.md
-          - Architecture review: projects/expendit/architecture-review.md
+      - GraphMechanic (concept): projects/graph-mechanic/index.md
+      - ExpendIt (historical prototype): projects/expendit/index.md
 
 markdown_extensions:
   - admonition
