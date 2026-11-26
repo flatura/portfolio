@@ -58,7 +58,7 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 -   __Watercolor on Pearl__
 
-    ![Watercolor on Pearl interface](../assets/watercolor_on_pearl/collage.png){ loading=lazy .off-glb }
+    ![Watercolor on Pearl interface](../assets/lovable_01/collage.png){ loading=lazy .off-glb }
 
     Lovable-powered MRP project hardening using AI-agentic SDLC.
 

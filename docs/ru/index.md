@@ -56,7 +56,7 @@
 
 -   __Watercolor on Pearl__
 
-    ![Интерфейс Watercolor on Pearl](../assets/watercolor_on_pearl/collage.png){ loading=lazy .off-glb }
+    ![Интерфейс Watercolor on Pearl](../assets/lovable_01/collage.png){ loading=lazy .off-glb }
 
     Доработка MRP-проекта на Lovable средствами AI-agentic SDLC.
 
