@@ -115,6 +115,18 @@ plugins:
                         - PDR-001 Граница продукта: projects/procloom/adr/PDR-001-product-boundary.md
                         - PDR-002 Открытое ядро: projects/procloom/adr/PDR-002-open-core-boundary.md
                         - Оценка: projects/procloom/adr/assessment-and-verification-ru.md
+                - Watercolor on Pearl:
+                    - projects/lovable-case/index.md
+                    - Архитектура и интеграции: projects/lovable-case/06-architecture-and-integrations.md
+                    - Решения, компромиссы и риски: projects/lovable-case/08-decisions-trade-offs-and-risks.md
+                    - Дорожная карта и демонстрация: projects/lovable-case/09-roadmap-and-demonstration.md
+                    - Каталог решений:
+                        - projects/lovable-case/adr/index.md
+                        - ADR-001 Журналы только на добавление: projects/lovable-case/adr/adr-001-append-only-ledgers.md
+                        - ADR-002 Расчёты в USD: projects/lovable-case/adr/adr-002-usd-settlement.md
+                        - ADR-003 Справочные курсы: projects/lovable-case/adr/adr-003-internal-fx-reference-rates.md
+                    - Всё вместе: projects/lovable-case/all-in-one.md
+                    - Архитектурное ревью: projects/lovable-case/architecture-review.md
                 - AI Operational Intelligence Prototype:
                     - projects/ai_oip/index.md
                     - Архитектура и интеграции: projects/ai_oip/06-architecture-and-integrations.md
@@ -238,6 +250,18 @@ nav:
               - PDR-001 Product boundary: projects/procloom/adr/PDR-001-product-boundary.md
               - PDR-002 Open core: projects/procloom/adr/PDR-002-open-core-boundary.md
               - Assessment: projects/procloom/adr/assessment-and-verification-ru.md
+      - Watercolor on Pearl:
+          - projects/lovable-case/index.md
+          - Architecture and Integrations: projects/lovable-case/06-architecture-and-integrations.md
+          - Decisions, Trade-offs, and Risks: projects/lovable-case/08-decisions-trade-offs-and-risks.md
+          - Roadmap and Demonstration: projects/lovable-case/09-roadmap-and-demonstration.md
+          - Decision records:
+              - projects/lovable-case/adr/index.md
+              - ADR-001 Append-only ledgers: projects/lovable-case/adr/adr-001-append-only-ledgers.md
+              - ADR-002 USD settlement: projects/lovable-case/adr/adr-002-usd-settlement.md
+              - ADR-003 FX reference rates: projects/lovable-case/adr/adr-003-internal-fx-reference-rates.md
+          - All-in-one: projects/lovable-case/all-in-one.md
+          - Architecture review: projects/lovable-case/architecture-review.md
       - AI Operational Intelligence Prototype:
           - projects/ai_oip/index.md
           - Architecture and Integrations: projects/ai_oip/06-architecture-and-integrations.md

@@ -18,6 +18,7 @@ PROJECTS = [
     "polyline-mechanic",
     "graph-mechanic",
     "expendit",
+    "lovable-case",
 ]
 
 PACKS = {

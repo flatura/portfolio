@@ -7,7 +7,7 @@ Senior Systems Analyst
 End-to-End Solution Design & Delivery
 { .home-focus }
 
-I work on complex domains, data, APIs, integrations, and architecture decisions, and carry them through implementation and verification. Nearly four years of enterprise systems analysis; since late 2025, independent B2B products with specification-driven AI-assisted implementation under human review. AI is a delivery method, not the role.
+I work on complex domains, data, APIs, integrations, and architecture decisions, and carry them through implementation and verification. Four years of enterprise systems analysis, more than 10 years in IT; since late 2025, independent B2B products with specification-driven AI-assisted implementation under human review.
 
 [LinkedIn](https://www.linkedin.com/in/morozovda-sa) · [GitHub](https://github.com/flatura) · [Selected projects](#selected-projects)
 
@@ -17,9 +17,9 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 <div class="grid cards home-projects" markdown>
 
--   ![Linnata global map with plant search and mapped collection areas](../assets/botanical/map.png){ loading=lazy .off-glb }
+-   __Linnata__
 
-    __Linnata__
+    ![Linnata global map with plant search and mapped collection areas](../assets/botanical/map.png){ loading=lazy .off-glb }
 
     B2B platform for botanical collections: scientific taxonomy, specimens, locations, and mapped collection areas.
 
@@ -45,6 +45,8 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
 
 -   __ProcLoom__
 
+    ![ProcLoom interface](../assets/procloom/collage.png){ loading=lazy .off-glb }
+
     Platform for authoring, running, sharing, and embedding executable procedures, based on timers.
 
     Author of the concept; systems analyst and architect of the specification-driven product.
@@ -52,18 +54,20 @@ I work on complex domains, data, APIs, integrations, and architecture decisions,
     procedure as code, DSL, web runtime, AWS serverless, AI agentic SDLC
     { .home-tags }
 
-    [Live](https://procloom.app)
+    [Case study](projects/procloom/index.md) · [Live](https://procloom.app)
 
--   __Enterprise GIS / Railway tooling__
+-   __Watercolor on Pearl__
 
-    Internal tooling for railway infrastructure data: graph preparation, geodata processing, visualization, and editing.
+    ![Watercolor on Pearl interface](../assets/watercolor_on_pearl/collage.png){ loading=lazy .off-glb }
 
-    Systems analysis, data-model design, and prototyping for internal use.
+    Lovable-powered MRP project hardening using AI-agentic SDLC.
 
-    geodata, Java/Spring Boot, OpenLayers
+    Systems analyst, hardening implementation owner.
+
+    Supabase, Lovable, AI agentic SDLC
     { .home-tags }
 
-    [Case study](projects/enterprise_gis/index.md)
+    [Case study](projects/lovable-case/index.md) · [Live](https://miniatures-on-pearl.lovable.app)
 
 </div>
 
