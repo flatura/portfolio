@@ -7,3 +7,14 @@ I extended the application through a local AI-assisted SDLC on OpenCode. The wor
 The updated application was checked, published back to Lovable, and supported after deployment so that implementation defects could be found.
 
 **Stack:** React, TypeScript, TanStack Start, Supabase, PostgreSQL, OpenCode, and Lovable.
+
+
+## Result of delivery
+| Area | Before | After |
+| --- | --- | --- |
+| Piece management | Basic piece lifecycle | Filters, motifs, makers, and several workflows |
+| Production and sales | Statuses on piece cards | Production and sales boards with a mobile layout |
+| Payments | Basic sale scenario | Several payments, currencies, and outstanding balances |
+| Rates | No built-in rate retrieval | Automatic rates, cache, and manual entry |
+| Studio name | Hard-coded in HTML | Configured in settings |
+| Piece media | Photographs | Photographs and video |

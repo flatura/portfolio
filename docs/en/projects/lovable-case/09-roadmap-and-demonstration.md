@@ -6,20 +6,9 @@ The project was delivered in five stages:
 
 1. The existing Lovable application and its constraints were reviewed.
 2. Requirements were defined for production, sales, currencies, settings, and media.
-3. The extensions were developed locally in OpenCode with AI agents.
-4. The updated application was checked and published back to Lovable.
-5. After deployment, the application was supported so that implementation defects could be found.
-
-## Before and after
-
-| Area | Before | After |
-| --- | --- | --- |
-| Piece management | Basic piece lifecycle | Filters, motifs, makers, and several workflows |
-| Production and sales | Statuses on piece cards | Production and sales boards with a mobile layout |
-| Payments | Basic sale scenario | Several payments, currencies, and outstanding balances |
-| Rates | No built-in rate retrieval | Automatic rates, cache, and manual entry |
-| Studio name | Hard-coded in HTML | Configured in settings |
-| Piece media | Photographs | Photographs and video |
+3. The extensions were developed locally in OpenCode in a controlled AI agentic SDLC.
+4. The updated application was checked and published back to Lovable. More than 80 database migrations were applied.
+5. After deployment, the application was supported so that implementation defects could be found. More than 2000 tests were added.
 
 ## Demonstration
 
@@ -31,6 +20,7 @@ The project was delivered in five stages:
 ![UI_1](../../../assets/lovable_01/admin_ui_before.png)
 <figcaption>Admin interface, before</figcaption>
 </figure>
+A basic admin interface. No button to navigate to the storefront.
 
 #### After
 
@@ -38,6 +28,7 @@ The project was delivered in five stages:
 ![UI_2](../../../assets/lovable_01/admin_ui_after.png)
 <figcaption>Admin interface, after</figcaption>
 </figure>
+Extended sections, added filters, motifs, makers, and several workflows. A button to navigate to the storefront was added.
 
 ### Production admin - Kanban board
 
@@ -45,6 +36,7 @@ The project was delivered in five stages:
 ![UI_4](../../../assets/lovable_01/admin_ui_kanban_after.png)
 <figcaption>Kanban board (added)</figcaption>
 </figure>
+A Kanban board for production and sales was added. Cards can be dragged between statuses. A compact view of cards is available. Empty columns are compressed. A mobile adaptive design.
 
 ### Production admin - piece
 
@@ -54,6 +46,7 @@ The project was delivered in five stages:
 ![UI_5](../../../assets/lovable_01/admin_ui_piece_before.png)
 <figcaption>Piece, before</figcaption>
 </figure>
+A basic piece process.
 
 #### After
 
@@ -61,12 +54,13 @@ The project was delivered in five stages:
 ![UI_6](../../../assets/lovable_01/admin_ui_piece_after.png)
 <figcaption>Piece, after</figcaption>
 </figure>
+Added sections Translation, Time tracking, Protective coating, Video. Added several piece processes.
 
 ### Storefront interface (unchanged)
 
 <figure markdown>
 ![UI_7](../../../assets/lovable_01/shop_ui_before.png)
-<figcaption>Piece before</figcaption>
+<figcaption>Storefront</figcaption>
 </figure>
 
 ### Admin - Motifs
@@ -75,3 +69,4 @@ The project was delivered in five stages:
 ![UI_9](../../../assets/lovable_01/admin_ui_motifs_after.png)
 <figcaption>Motifs (added)</figcaption>
 </figure>
+Added motifs.

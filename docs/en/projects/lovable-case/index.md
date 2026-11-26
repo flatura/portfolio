@@ -2,8 +2,6 @@
 
 {% include-markdown "./summary.md" heading-offset=1 %}
 
-Case study of extending the existing Lovable application Watercolor on Pearl. Requirements were gathered and formalized by the author. Implementation ran with AI agents in a local OpenCode SDLC.
-
 ## Quick reading path
 
 1. [Overview](01-overview.md) - product summary and stack

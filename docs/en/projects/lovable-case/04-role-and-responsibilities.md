@@ -22,6 +22,6 @@ Verification evidence is split into offline tests, tests on a disposable Supabas
 | --- | --- |
 | Workshop owner | Domain requirements, priorities, product decisions, and acceptance |
 | Me | Analysis, solution design, direction of the agents, review, and delivery coordination |
-| Agentic SDLC | Code, migrations, tests, and evidence under the author's direction |
+| Agentic SDLC | Code, migrations, tests, review |
 | Independent reviewers | Review of a plan or a candidate; scope, and whether tests can be rerun |
 | Lovable / Supabase | Existing editor, hosting, authentication, storage, and database environment |
