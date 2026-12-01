@@ -1,144 +1,293 @@
-# System Model
+# System Model { #system-model }
 
-## Domain model
+## Domain Model
 
-### Procedure
-
-A **procedure** is one `.tickflow` document. The title is the `@procedure` string. The body is a single sequence. Alpha steps are `notify`, `wait`, and `confirm`. Declarations, when present, come before the first step and share one name space: `const`, `parameter`, `variable`, and `env`. Types are `string`, `number`, `boolean`, and `duration`.
-
-Constants are folded at compile time and left out of the runtime IR. A parameter default and a variable initializer are compile-time literals on the declaration. A step that names a parameter, a variable, or `env` keeps that binding, so the default is not copied into the step. Frontmatter may carry `id`, `version`, `author`, and `description`. Empty frontmatter is valid. `languageVersion` is rejected until a compatibility boundary needs it.
-
-### Execution
-
-An **execution** is one stored attempt at a frozen snapshot, from creation through a terminal status. It has an id, a status, a timezone fixed at creation, and one Alpha branch (`root`). The snapshot holds the compiled procedure and the parameter values resolved at creation. Variable values live on the execution, next to the snapshot.
-
-The branch points at an instruction index. While a step is active it stores the resolved message or duration. A `wait` also stores temporal state. In this tree that state has one kind, `DELAY`: an absolute `target` in epoch milliseconds, plus `remainingMs` only while the execution is paused.
-
-`notify` does not park the branch. It appends a notification record and the execution continues. The record keeps the message, whether sound was requested, the logical time, the time it was observed, and a `missed` flag. `wait` parks the branch in `WAITING_TIME`. `confirm` parks it in `WAITING_USER`.
-
-### Commands
-
-`packages/runtime-core` applies one command at a time: `start`, `advance`, `confirm`, `pause`, `resume`, `cancel`, `retry`. `advance` takes a delivery mode. `live` may produce a sound intent. `recovery` records missed history and does not replay those intents. `confirm` carries the execution, branch, and step id. `retry` is only for a blocked activation (`RECOVERY_REQUIRED` with branch `BLOCKED`), which is how a missing or invalid `env` binding stops the step. Cancel is valid from any status that is not already terminal.
-
-## Data model
-
-### High-level data model
+ProcLoom executes procedures: text-based instructions containing messages, waits, and user confirmations.
 
 ```mermaid
-flowchart TD
-  source[tickflow source]
-  ir[Normalized IR]
-  snap[Frozen snapshot]
-  exec[Execution]
-  branch[Root branch]
-  notes[Notification history]
-  idb[IndexedDB tickflow-local]
-
-  source --> ir
-  ir --> snap
-  snap --> exec
-  exec --> branch
-  exec --> notes
-  exec --> idb
+erDiagram
+    EXECUTION ||--|| SNAPSHOT : "uses"
+    SNAPSHOT ||--o{ STEP : "contains"
+    EXECUTION ||--|{ BRANCH : "contains"
+    BRANCH ||--o| WAIT_STATE : "has"
+    BRANCH ||--o{ NOTIFICATION : "produces"
+    STEP ||--o{ NOTIFICATION : "generates"
 ```
 
-IndexedDB database `tickflow-local` has four stores: `drafts`, `executions`, `ledger`, and `metadata`. The `executions` store holds those records. The ledger is the audio claim record. Metadata holds tab activity and the singleton lease. A draft is local source, not an execution.
+The diagram shows logical relationships, not a table structure. In Alpha, each run contains exactly one branch.
 
-### Key model idea
+### Execution Invariants
 
-The durable object is the execution, not the editor buffer. The snapshot is deep-copied and deep-frozen when the execution is created. The caller's own objects are left unfrozen. After that, transitions replace the execution with a new frozen value. A transition is durable when the IndexedDB commit succeeds.
+- Editing a draft does not affect an existing run.
+- A message is displayed without blocking execution.
+- A wait delays progression for the specified duration.
+- Confirmation requires an explicit user action.
+- Pausing preserves the remaining wait duration.
+- Reloading restores saved progress. Elapsed waits are accounted for, but confirmations are never performed automatically.
+- Missed messages are added to the history without replaying their sounds.
+- Sharing a procedure through a link or file does not transfer run state.
 
-Time follows the same split. The page may call `setTimeout` to wake. A running wait is due when `now` reaches `target`. While the execution is `PAUSED`, `remainingMs` is the frozen remainder and the wait is not due. Resume sets the next target to `now` plus that remainder. Projection of the countdown does not advance the execution. A `now` earlier than `lastObservedAt` is rejected for a command and for that projection.
+### Storage and Recovery
 
-The model in the baseline also names wall-clock and recurrence kinds, parallel branches, and a join. Those types are not representable on `TemporalState` in `packages/runtime-core`. Alpha has one branch.
+Drafts and runs are stored locally in the browser. Reloading the page preserves them; clearing site data removes them.
 
-## Compilation pipeline
+A closed page does not execute a procedure. When the user returns, the application accounts for elapsed time and restores execution up to the next pending wait, confirmation, blocked step, or completion.
 
-```mermaid
-flowchart TD
-  source[tickflow source]
-  lex[Chevrotain lexer and parser]
-  cst[Private CST]
-  ast[AST]
-  validate[validate]
-  ir[Normalized IR]
-  snap[Frozen execution snapshot]
+## Procedure Language
 
-  source --> lex
-  lex --> cst
-  cst --> ast
-  ast --> validate
-  validate --> ir
-  ir --> snap
+Procedures are written in `.tickflow` files. Keywords are in English; titles and messages may be in any language.
+
+Alpha supports three commands: `notify`, `wait`, and `confirm`.
+
+### Document Structure
+
+A procedure starts with `@procedure` and ends with `@end`. The title is enclosed in double quotes.
+
+```text
+@procedure "Example"
+notify "Procedure started"
+@end
 ```
 
-`parse` in `packages/language` returns an AST or diagnostics. The CST does not leave the package. `validate` is a separate pass. `compile` in `packages/compiler` is the executable entry: parse, validation, lowering, capability inference. There is no public "compile this AST" entry. An earlier failure stops the pipeline.
+One document contains one procedure. Value declarations appear after the header and before the first step.
 
-The steak fixture lowers `wait 2` to a duration of 120000 milliseconds. That is the check I am using for "two minutes". I did not execute the fixture in a browser for this page.
+### Message: notify
 
-Capability inference reads the compiled steps. `notify` with `sound` asks for audio. Start records the assessment. An `UNSUPPORTED` result rejects Start. Missing audio is degraded: Start continues, the diagnostic reads `Capability "audio" is unavailable; execution proceeds without it.`, and no audio effect is produced.
+Displays a message, adds it to the history, and continues execution.
 
-## Execution and branch states
-
-```mermaid
-stateDiagram-v2
-  [*] --> CREATED
-  CREATED --> RUNNING: start
-  RUNNING --> PAUSED: pause
-  PAUSED --> RUNNING: resume
-  RUNNING --> RECOVERY_REQUIRED: blocked activation
-  RECOVERY_REQUIRED --> RUNNING: retry
-  RUNNING --> COMPLETED: steps finished
-  RUNNING --> FAILED: wait target overflow
-  PAUSED --> FAILED: resume overflow
-  RECOVERY_REQUIRED --> FAILED: retry overflow
-  CREATED --> CANCELLED: cancel
-  RUNNING --> CANCELLED: cancel
-  PAUSED --> CANCELLED: cancel
-  RECOVERY_REQUIRED --> CANCELLED: cancel
+```text
+notify "Start cooking"
 ```
 
-`FAILED` is the terminal status for an unrecovered runtime failure. A wait target that cannot be added safely fails the execution on activation, on resume of a paused wait, or on retry of a blocked wait. `COMPLETED` is the end of the step list. Cancel from a completed or failed execution is rejected. Cancel of an execution that is already `CANCELLED` leaves it unchanged.
+The `sound` suffix requests an audible signal:
 
-```mermaid
-stateDiagram-v2
-  [*] --> READY
-  READY --> WAITING_TIME: wait
-  WAITING_TIME --> READY: target reached
-  READY --> WAITING_USER: confirm
-  WAITING_USER --> READY: explicit confirm
-  READY --> BLOCKED: missing or invalid env
-  READY --> FAILED: wait target overflow
-  READY --> COMPLETED: no steps left
-  READY --> CANCELLED: cancel
-  WAITING_TIME --> FAILED: resume overflow
-  WAITING_TIME --> CANCELLED: cancel
-  WAITING_USER --> CANCELLED: cancel
-  BLOCKED --> READY: retry notify
-  BLOCKED --> WAITING_TIME: retry wait
-  BLOCKED --> WAITING_USER: retry confirm
-  BLOCKED --> FAILED: retry overflow
-  BLOCKED --> CANCELLED: cancel
+```text
+notify "Turn the steak" sound
 ```
 
-`notify` is not a parked state. `RUNNING` on the branch exists in the type and is not where a `wait` or a `confirm` sits. `BLOCKED` is the branch half of a blocked activation. The execution status beside it is `RECOVERY_REQUIRED`. `retry` activates that same step. A `notify` finishes on `READY`, a `wait` parks in `WAITING_TIME`, and a `confirm` parks in `WAITING_USER`. A still-missing or invalid `env` leaves the branch `BLOCKED`.
+If audio is unavailable, the message is still displayed and execution continues.
 
-## Browser contracts
+A string parameter or environment value can be used instead of a string literal:
 
-These are in-page contracts. Alpha has no procedure REST API.
+```text
+notify message
+notify env.finishMessage
+```
 
-### Compile and start
+### Wait: wait
 
-The page compiles source in the client. Start creates an execution in `CREATED` and commits that record, then a `start` command moves it to `RUNNING` when capability admission allows it. The timezone is an IANA name checked with `Intl` at creation. The browser runtime stores the browser zone from that moment. Later travel does not replace it.
+Pauses branch progression for the specified interval.
 
-### Advance, pause, confirm
+```text
+wait 2
+wait 30s
+wait 250ms
+wait 1h
+```
 
-The web runtime calls `advance` when a wait is due or when a non-blocking step should run. Pause and resume are execution-level. Confirm is step-level and is not implied by time. Recovery calls the same core with `mode: recovery`, one step at a time, and stops on a future wait, a confirmation, a blocked branch, a pause, or a terminal status. The web runtime commits each of those steps before it asks for the next one.
+| Notation | Meaning |
+|---|---|
+| `250ms` | 250 milliseconds |
+| `30s` | 30 seconds |
+| `2m` | 2 minutes |
+| `1h` | 1 hour |
+| `2` in a `wait` command | 2 minutes |
 
-### Share transport
+There is no space between the number and the time-unit suffix.
 
-The fragment shape is `#tickflow=v1.` plus unpadded base64url of one gzip member. The member decompresses to canonical LF source. `v1` versions the envelope, not the DSL and not the IndexedDB schema. A fragment that does not claim the key is ignored. A wrong version is rejected. Limits are in `apps/web` (`MAX_FRAGMENT_CHARS` 16384, `MAX_COMPRESSED_BYTES` 12288, `MAX_SOURCE_BYTES` 100000).
+A fractional duration is allowed if it represents a whole number of milliseconds:
 
-### Embed messages
+```text
+wait 0.1m
+```
 
-`packages/embed` defines protocol version 1 with no negotiation. Inbound messages are a closed set of keys. An invalid message gets no runtime effect. Outbound runtime events include `execution.started`, `step.started`, `step.completed`, `execution.completed`, `execution.failed`, `execution.paused`, `execution.resumed`, and `execution.cancelled`. `ready` means the procedure view initialized. It does not mean storage was admitted or that Start succeeded.
+This waits for 6 seconds.
+
+Negative durations, submillisecond values, and values outside the supported technical range are rejected. A zero duration introduces no delay.
+
+A wait can reference a value of type `duration`:
+
+```text
+wait delay
+wait env.extraDelay
+```
+
+The rule “a number without a suffix means minutes” applies to a literal in a `wait` command. It does not automatically apply to references to values of type `number`.
+
+The remaining wait duration does not decrease while paused. For example, if three minutes of a ten-minute wait have elapsed, seven minutes remain after resuming.
+
+### Confirmation: confirm
+
+Displays a message and waits for explicit user confirmation.
+
+```text
+confirm "Remove the steak from the pan"
+```
+
+A string value can also be used:
+
+```text
+confirm env.finishMessage
+```
+
+Elapsed time, a page reload, or run recovery does not replace confirmation. Confirming an already completed step again does not advance the procedure.
+
+### Metadata
+
+An optional metadata block, or frontmatter, may appear before the procedure.
+
+| Field | Purpose |
+|---|---|
+| `id` | Procedure identifier |
+| `version` | Procedure version |
+| `author` | Author name |
+| `description` | Description |
+
+An empty metadata block is allowed. The author name does not verify identity or grant access rights.
+
+`languageVersion` is not supported in Alpha. Ownership and access-control metadata are also excluded from the portable document.
+
+### Data Types
+
+| Type | Purpose | Example value |
+|---|---|---|
+| `string` | Text | `"Ready"` |
+| `number` | Number | `5` |
+| `boolean` | Boolean value | True or false |
+| `duration` | Duration | `5s` |
+
+Numbers and durations are distinct types. A value of type `number` does not automatically become a duration.
+
+### Value Declarations
+
+All declarations share one namespace: a name cannot be redeclared as a parameter, variable, or value of another category.
+
+| Keyword | Purpose | When the value is resolved |
+|---|---|---|
+| `const` | Immutable constant | During procedure preparation |
+| `parameter` | Input parameter | Before the run starts |
+| `variable` | Run state value | Initial value during preparation; stored in the run |
+| `env` | Non-secret environment value | When the step using it is activated |
+
+Parameter defaults and variable initial values are specified as literals. Alpha does not support expressions for calculating them.
+
+#### Parameters
+
+A parameter allows the same procedure to be used with different inputs.
+
+```text
+parameter message: string = "Ready"
+parameter delay: duration = 5s
+```
+
+Steps reference a parameter by name, without quotes:
+
+```text
+notify message
+wait delay
+```
+
+Values are resolved before execution and fixed for that run. Required parameters without defaults must be supplied before starting.
+
+#### Environment Values
+
+An environment declaration specifies a name and a type:
+
+```text
+env finishMessage: string
+env extraDelay: duration
+```
+
+References use the `env.` prefix:
+
+```text
+wait env.extraDelay
+confirm env.finishMessage
+```
+
+The value is resolved when the step is activated. If it is missing or has the wrong type, the step is blocked. Once the value is corrected, activation of the same step can be retried.
+
+Changing the environment does not affect an already activated step; subsequent steps may use the new value.
+
+#### Constants and Variables
+
+`const` defines a fixed value supplied by the author. During procedure preparation, it is substituted into the steps that reference it.
+
+`variable` declares a run state value. Alpha has no commands for changing variables, so a declaration does not imply support for assignments.
+
+The available reference does not specify the exact syntax of `const` and `variable`. Their syntax must be checked against the language grammar before adding copyable examples.
+
+### Complete Example
+
+```text
+@procedure "Steak"
+
+parameter turnMessage: string = "Turn the steak"
+parameter cookingTime: duration = 2m
+
+notify "Put the steak in the pan"
+wait cookingTime
+notify turnMessage sound
+wait cookingTime
+confirm "Remove the steak from the pan"
+notify "Procedure completed"
+
+@end
+```
+
+Before starting, the user can change the message and duration. Once execution begins, these parameters are fixed for the run.
+
+The procedure waits for the specified interval twice. The final message appears only after user confirmation.
+
+### Environment Example
+
+```text
+@procedure "Wait with confirmation"
+
+env finishMessage: string
+env extraDelay: duration
+
+notify "Waiting started"
+wait env.extraDelay
+confirm env.finishMessage
+
+@end
+```
+
+Environment values are supplied separately from the source text. Missing values are detected when the corresponding step is activated.
+
+### MVP Limitations
+
+A reserved keyword does not imply an implemented capability. In particular, a `secret` declaration is rejected.
+
+The maximum source size is 100,000 UTF-8 bytes. Parsing complexity and diagnostic output are also limited: up to 10,000 syntax-tree nodes and up to 100 diagnostic messages.
+
+A procedure is shared as readable source text. Everything written in it, including default values and metadata, is accessible to the recipient.
+
+### Reference Completeness
+
+This section describes all MVP value categories and commands confirmed by the available materials.
+
+A complete normative specification additionally requires the exact grammar for:
+
+- `const` and `variable` declarations;
+- the metadata block;
+- boolean literals;
+- comments, string escaping, and valid identifiers.
+
+Until checked against the grammar, these forms must not be inferred by analogy with other languages.
+
+## Run Controls
+
+Application controls are not DSL instructions.
+
+| Action | Purpose |
+|---|---|
+| Start | Begin a prepared run |
+| Pause | Stop progression and preserve the remaining wait duration |
+| Resume | Continue a paused run |
+| Confirm | Complete the current confirmation step |
+| Cancel | Terminate an unfinished run |
+| Retry | Reactivate a blocked step after its cause has been resolved |
+
+The system advances through steps automatically. The user controls the run through the interface, while the procedure defines the sequence of actions.

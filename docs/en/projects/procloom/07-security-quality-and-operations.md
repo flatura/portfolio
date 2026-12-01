@@ -1,51 +1,99 @@
-# Security, Quality, and Operations
+# Security, Quality, and Operations { #security-quality-and-operations }
 
-## Security and access model
+## Security and Access
 
-Alpha has no accounts. Anyone who can open the page can run a procedure in their own browser profile. Anyone who can read a shared source can read the procedure. The browser that executes it has to hold that source.
+Alpha does not include user accounts. Users work with procedures and runs within their browser profile. Access to that profile effectively provides access to the application’s local data.
 
-### Untrusted source
+Shared procedures are readable source text. Links and files do not provide content confidentiality.
 
-Procedure text is data. The language path has no `eval` and no `new Function`. The parser spike recorded that the Chevrotain bundle used by the language package could be built for the browser without generating code from strings. I did not repeat that probe. Reserved syntax covers `secret`, `http`, and the other future words. The parser rejects them. There is no shell step and no raw HTML step. The page is expected to render messages as text. That expectation sits on React's default escaping plus the absence of an HTML primitive. I did not run an XSS pass for this write-up.
+### Procedure Processing
 
-A string in the source can still contain a password a person typed. The share notes say there is no scanner that detects that. The format's rule is a user obligation: do not put secrets in the procedure. Status: the tree does not enforce it.
+Source text must be treated as data, without executing arbitrary JavaScript, system commands, or HTML. Procedure messages must be displayed as plain text.
 
-### Sharing and embed
+Limits on source size, parsing complexity, and diagnostic output protect against excessive resource consumption. Opening a shared link requires validation of the format version, size, and integrity of the encoded data.
 
-Fragment decoding is bounded before decompression: length, then a single gzip member, then the source cap. Trailing garbage and a second gzip member fail closed. An unknown transport version is rejected.
+Secrets must not be included in procedures. Automatic detection of passwords and other sensitive data is outside Alpha’s scope.
 
-Embed messages are version 1 only. Extra keys, unknown types, and overlong ids fail closed, and the sender gets no effect. Inbound host commands are presentation only: `open`, `close`, and `openFullProcedure`. They do not confirm a step. This is the closed set in `packages/embed`, not a penetration test.
+### Embedding and Page Protection
 
-The response-headers policy in `infra/production/cdn.tf` sends a content security policy, `nosniff`, `no-referrer`, and a Permissions-Policy that denies camera, microphone, geolocation, and payment. With telemetry off, `connect-src` is `'none'`. Enabling telemetry replaces that one directive with the generated API origin. `script-src` is `'self'`. `style-src` allows `'self'` and `'unsafe-inline'` for the editor. `frame-ancestors` is `https:`. There is no `X-Frame-Options` header. HSTS stays off unless `enable_hsts` is set. The enabled value is `max-age=31536000`, without `includeSubDomains` and without `preload`. I am not copying a live response into this page. The execution does not call an API to commit a step.
+Communication with a publisher page must validate the message origin, protocol version, and structure. Unknown commands and invalid data are rejected.
 
-### Telemetry and identity
+Publisher commands control the embedded interface’s presentation. They must not confirm steps on the user’s behalf.
 
-Telemetry, when built with an endpoint, posts coarse event names. The documented body has no execution id and no source. It is not authentication. There is no identity provider in the tree.
+The application is designed to use:
 
-## Non-functional requirements
+- HTTPS delivery;
+- a Content Security Policy restricting resource loading and network requests;
+- disabled access to the browser’s camera, microphone, geolocation, and payment capabilities;
+- suppression of the page address in the Referer header;
+- embedding permitted on HTTPS pages.
 
-- Security. The boundary is the browser profile, the source caps, and procedure text staying data.
-- Reliability. An acknowledged transition survives when that IndexedDB commit succeeded. Recovery writes each caught-up step the same way. A closed tab, a crashed renderer, or cleared site data ends or deletes the local execution. There is no formal SLA. The NFR note calls Alpha availability best effort.
-- Maintainability. Behavior is split across the workspaces listed in the overview. `packages/runtime-core` stays free of React. The IR is internal, so the copyable artifact stays `.tickflow`.
-- Performance. The language reference states the source, AST, and diagnostic caps. Embed verification notes in the tree record old lab timings and then argue about which of those timings were allowed to fail a gate. Status: Not verified here. I am not promoting those numbers to a budget I measured.
-- Operability. The operating surface is a static distribution plus the user's browser storage. Optional telemetry is a log ingest path. `enable_telemetry` defaults to false, the client stays off without an endpoint, and the telemetry readme says live AWS was not provisioned.
+Embedding policy and message-origin validation serve different purposes: permission to embed an iframe does not grant control over execution.
 
-## Failure modes
+### Telemetry
 
-- **Tab closed.** Impact: the execution stops until a later load. Mitigation: stored targets and a recovery pass on that load. A service worker is not present to change this.
-- **Document hidden or JavaScript suspended.** Impact: automatic advancement uses recovery delivery. A hidden document does this on the next pass. An observation gap strictly greater than 5,000 ms does it on the next automatic pass, including a visible page whose timer was frozen. Mitigation: missed `notify` history, no replayed tone, and a `confirm` that is still waiting.
-- **Clock earlier than `lastObservedAt`.** Impact: the command is rejected, and a countdown projection is rejected. Mitigation: the core returns a clock-regression diagnostic and leaves the execution unchanged.
-- **Missing `env` value.** Impact: the execution becomes `RECOVERY_REQUIRED` and the branch `BLOCKED`, with no partial step effect. Mitigation: an explicit `retry` after a value is supplied.
-- **Two tabs, one tone.** Impact: the tab without the lease stays quiet. Mitigation: 6 second lease, ledger claim, history still visible after a reread.
-- **Muted tab or denied audio.** Impact: silence. Mitigation: the message remains in notification history. The browser does not give the page a dependable mute flag. Status: best effort, stated in the audio adapter.
-- **Claim, then crash, then no tone.** Impact: a sound is skipped. Mitigation: the claim is not replayed. History does not depend on the tone.
-- **Site data cleared.** Impact: drafts and executions in `tickflow-local` go away. Mitigation: a `.tickflow` file the user saved.
-- **Incompatible stored record.** Impact: that execution cannot be resumed by this version. The page says the record was preserved, and this version does not rewrite it. Status: the message is in the tree. I did not run a migration.
-- **Published shell behind the local tree.** Impact: `procloom.app` can lack commits that exist only on the machine I read. Observed on 2026-11-09: shell metadata matched `dcf8169`, local head was `3f62d33`.
-- **Telemetry endpoint down.** Impact: lost counts. The design says execution still commits. Status: Partial. I did not watch a failed post.
+Telemetry must be disabled by default. When enabled, it may transmit only an agreed set of events, excluding procedure source, titles, entered values, and run identifiers.
 
-## Sizing and cost notes
+An unavailable telemetry endpoint must not block execution or progress persistence.
 
-The load that exists in Alpha is the visitor's browser: source size, number of local executions, and how often the page wakes. The NFR note names 100 active local executions as an initial figure. I did not load-test that figure.
+## Quality
 
-The cost on the published path is static hosting. Discovery expects negligible fixed cost for CloudFront and S3 at Alpha traffic. I am not quoting an invoice. The optional telemetry module can add a Lambda, an HTTP API, and log retention when `enable_telemetry` is on. A hosted registry and stored cloud executions are not in this tree. The first paid idea in the scope note is a managed publisher embed. Status: Hypothesis. No price is attached.
+| Characteristic | Design decision or criterion |
+|---|---|
+| Reliability | A transition is considered persisted only after a successful write to local storage |
+| Recoverability | Reloading restores saved progress while accounting for elapsed time |
+| Correctness | Recovery does not replace user confirmation or replay missed audio signals |
+| Performance | Validation and startup of a procedure up to 100,000 bytes must take no more than 3 seconds |
+| Display timing | A completed wait must be reflected on an active page within 3 seconds |
+| Capacity | Support for 100 concurrently active local runs |
+| Maintainability | The execution core remains independent of the interface and browser APIs |
+| Service recovery | Target restoration time after an outage of the published application is no more than 24 hours |
+
+Performance targets must be tested against an agreed set of devices and procedures. Until measured, they remain requirements rather than verified characteristics.
+
+## Main Failure Scenarios
+
+| Situation | Consequence | Expected behavior |
+|---|---|---|
+| The page is closed or suspended by the browser | Timely execution and notifications stop | Restore progress when the user returns; add missed messages to the history |
+| The system clock moves backward | Timestamps become inconsistent | Reject the invalid transition, preserve state, and display a diagnostic |
+| An environment value is missing or has the wrong type | The corresponding step cannot be activated | Block the step until the value is corrected and activation is retried |
+| The same run is open in multiple tabs | Duplicate audio signals are possible | Assign one responsible tab and record playback attempts |
+| Audio is unavailable or the tab closes before playback | A signal may be missed | Preserve the message in the history; do not repeat a recorded attempt |
+| A local storage write fails | New progress is not persisted | Report the error and stop further progression |
+| Site data is cleared | Drafts and runs are deleted | A user-saved file can restore the procedure definition, but not its progress |
+| A saved run’s format is incompatible with the application version | The run cannot resume | Preserve the record unchanged and report the incompatibility |
+| Telemetry is unavailable | Some events are lost | Continue execution without waiting for event delivery |
+
+Audio delivery is best effort. A message is retained when its state is successfully persisted, but audio delivery cannot be guaranteed under all browser conditions.
+
+## Quality Verification
+
+Before publication, verification must cover:
+
+- parsing valid and invalid procedures;
+- step transitions, pause, resume, and cancellation;
+- recovery after a reload or an extended interruption;
+- preservation of mandatory confirmations;
+- consistent behavior across multiple tabs;
+- handling of untrusted text, malformed links, and embedding messages;
+- saved-data compatibility during application updates;
+- compliance with performance requirements.
+
+Automated tests are supplemented by checks in supported browsers. The presence of protective mechanisms does not replace security testing.
+
+## Operations
+
+The core infrastructure consists of static hosting and a CDN. User drafts and runs remain in the browser and are not backed up on a server.
+
+Each release must record the application version and verification results. Updates must account for local-data compatibility; rollbacks must account for whether the previous version can read records already saved.
+
+Operational monitoring covers site availability, file delivery errors, and the correctness of the published version. When telemetry is enabled, monitoring also covers event ingestion failures and processing and storage costs.
+
+## Load and Cost
+
+Most computation takes place on the user’s device. Load depends on procedure size, the number of active runs, and the frequency of state updates.
+
+Infrastructure costs consist of static file storage and delivery. Enabling telemetry adds request processing and log storage costs.
+
+Actual costs should be assessed using traffic volumes and provider invoices. Server-side procedure storage and cloud execution are excluded from Alpha’s cost estimate.

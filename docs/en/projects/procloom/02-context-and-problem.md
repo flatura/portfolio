@@ -2,9 +2,7 @@
 
 ## Context
 
-Many everyday and work procedures are a sequence of actions, waits, and checks: cook a dish, do a workout, run a strictly sequential experiment, set up equipment, or carry out maintenance. The instruction or the sequence of actions is usually kept in an article, a note, or a checklist, while time is tracked with separate timers. The user has to connect timer signals with the right actions and remember which steps are already done.
-
-The author of such an instruction needs a way to pass on not only a description of the actions, but also the order in which they are carried out: when to start the next step, how long to wait, and where a confirmation is required.
+Many everyday and work procedures are a sequence of actions, waits, and checks: cook a dish, do a workout, run a strictly sequential experiment, set up equipment, or carry out maintenance. The instruction or the sequence of actions is usually kept in an article, a note, or a checklist, while time is tracked with separate timers. The user has to connect timer signals with the right actions and track which steps are already done.
 
 ## Problem
 

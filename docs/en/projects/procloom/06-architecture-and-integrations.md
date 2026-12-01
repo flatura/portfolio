@@ -1,113 +1,160 @@
-# Architecture and Integrations
+# Architecture and Integrations { #architecture-and-integrations }
 
-## Architecture
+## Architectural Approach
 
-Alpha is one static site and one browser. `apps/web` is the React 19 page, built with Vite 8. The editor is CodeMirror 6. The page depends on every workspace package in the figure. `packages/runtime-core` does not depend on React. `tests/architecture/boundaries.test.ts` has a synthetic case that flags a React import placed in that package. The scan of the real tree expects no such import. I did not run the test for this case study.
+The first version of ProcLoom is designed as a browser application with static hosting. Procedure validation, step execution, and progress storage take place on the user’s device.
 
-Delivery arrows run from the browser through CloudFront to the private bucket and into the page. Arrows inside the page are package dependencies.
+Once the application has loaded, executing an open procedure does not require a server. This reduces infrastructure costs but limits execution to browser capabilities: a closed page cannot continue running a procedure.
+
+The execution core must remain independent of the user interface and browser APIs. This separation will allow server execution and a CLI to be added later while preserving shared language semantics.
+
+## System Context
+
+Users create and run procedures directly in ProcLoom or open them on a publisher’s website. Publishers embed the execution interface and receive procedure events.
 
 ```mermaid
-flowchart TB
-  user[Browser]
-  subgraph cdn [Static delivery]
-    cf[CloudFront]
-    s3[Private S3 bucket]
-  end
-  subgraph page [Browser application]
-    ui[React UI in apps/web]
-    editor[CodeMirror editor]
-    lang[packages/language]
-    comp[packages/compiler]
-    core[packages/runtime-core]
-    rweb[packages/runtime-web]
-    persist[packages/persistence-web]
-    embed[packages/embed]
-  end
-  user --> cf
-  cf --> s3
-  cf --> ui
-  ui --> editor
-  ui --> lang
-  ui --> comp
-  ui --> core
-  ui --> rweb
-  ui --> persist
-  ui --> embed
-  comp --> lang
-  core --> comp
-  core --> lang
-  persist --> core
-  rweb --> core
-  rweb --> persist
+C4Context
+    title ProcLoom — System Context
+
+    Person(user, "User", "Creates, shares, and runs procedures")
+    Person(publisher, "Publisher", "Publishes interactive instructions")
+
+    System(procloom, "ProcLoom", "Editing and execution of text-based procedures")
+    System_Ext(website, "Publisher Website", "Publishes instructions with an embedded interface")
+
+    Rel(user, procloom, "Creates and runs procedures")
+    Rel(user, website, "Opens instructions")
+    Rel(publisher, website, "Embeds procedures")
+    Rel(website, procloom, "Embeds the interface", "iframe")
+    Rel(procloom, website, "Sends execution events", "postMessage")
 ```
 
-`packages/runtime-web` and `packages/persistence-web` also depend on `packages/compiler` and `packages/language`. There is no application server on the execution path. Terraform in `infra/production` describes the private bucket, the CloudFront distribution, ACM, Route 53, and the deploy role. The same module has an optional telemetry stack, off unless `enable_telemetry` is set: one Lambda, one HTTP API, and a CloudWatch log group. Workflow files exist at `.github/workflows/ci.yml`, `deploy-production.yml`, and `infra.yml`. I did not apply Terraform and I did not run those workflows while writing this.
+## Application Components
 
-## Integration flows
+The application is divided into components for procedure preparation, execution, storage, and integrations.
 
-### Local persistence and recovery
+```mermaid
+C4Component
+    title ProcLoom — Browser Application Components
 
-On load, the web runtime lists non-dismissed executions in `tickflow-local` and checks each record's schema version. A record this version cannot read is preserved and left unadvanced. For a readable record it asks `packages/runtime-core` to advance in recovery mode. Each advance is one transition. `packages/runtime-web` reads the committed execution before the step and writes the new execution back before the next step. Missed `notify` steps show up in history with `missed` set. A `confirm` that was never answered is still waiting.
+    System_Ext(website, "Publisher Website", "Hosts an embedded procedure")
 
-`setTimeout` is the wake-up for a live page. A running wait is due at the stored target. A hidden document advances in recovery mode. An observation gap strictly greater than 5,000 ms (`RECOVERY_OBSERVATION_GAP_MS`) also selects recovery, so those `notify` steps are recorded as missed and do not play a tone.
+    Container_Boundary(web, "Browser Application") {
+        Component(ui, "User Interface", "React, CodeMirror", "Procedure editing and run controls")
+        Component(language, "Language Processing", "TypeScript", "Parsing, validation, and procedure preparation")
+        Component(core, "Execution Core", "TypeScript", "Steps, states, and transitions")
+        Component(runtime, "Browser Adapter", "Browser API", "Timing, recovery, audio, and tab coordination")
 
-### Cross-tab sound
+        Component(persistence, "Persistence", "TypeScript", "Drafts and run state")
+        Component(sharing, "Procedure Sharing", "TypeScript", "File and link import and export")
+        Component(embed, "Embedding", "postMessage", "Communication with the publisher page")
+    }
 
-Tabs in one profile share the database. They do not share a tone.
+    ContainerDb(storage, "Local Storage", "IndexedDB", "Data stored in the browser profile")
 
-A lease lasts 6,000 ms (`LEASE_DURATION_MS`). Eligible tabs are visible, with a heartbeat not older than that lease and not stamped in the future. Visible tabs refresh the heartbeat every 2,000 ms. Activity writes are throttled to one a second. Ranking uses the latest interaction, then tab id. The grant happens inside one IndexedDB transaction on the `metadata` store, so two tabs do not both observe an empty lease and both win.
+    Rel(ui, language, "Validates and prepares source text")
+    Rel(ui, runtime, "Passes prepared procedures and commands")
+    Rel(runtime, core, "Computes state transitions")
+    Rel(runtime, ui, "Provides progress and notifications")
+    Rel(ui, persistence, "Saves and loads drafts")
+    Rel(runtime, persistence, "Saves and restores runs")
+    Rel(persistence, storage, "Reads and writes data")
+    Rel(ui, sharing, "Imports and exports source text")
+    Rel(website, embed, "Sends messages")
+    Rel(embed, runtime, "Passes permitted commands")
+    Rel(runtime, embed, "Provides events")
+    Rel(embed, website, "Reports execution progress")
+```
 
-Audio is claimed in the `ledger` store before Web Audio runs. The delivery window is 2,000 ms from commit. The claim checks the lease, the fence, and that the execution is still `RUNNING`. Only then does the adapter play a short local tone. There is no audio file and no Notification API. If the tab loses the lease during setup, the tone is cancelled. A crash after the claim and before the tone can drop the sound. The notification history is still core state.
+The core determines the next run state, while the browser adapter handles persistence and external effects. Audio and browser capability availability must not change procedure execution rules.
 
-BroadcastChannel `tickflow-local-v1` carries a hint to reread. It is not a second copy of the execution. If the channel cannot be constructed, the page keeps reconciling from IndexedDB and reports that the hint path is local.
+## Hosting
 
-### Share and embed
+Static application files are to be stored in a private Amazon S3 bucket and served through CloudFront over HTTPS. Direct public access to the bucket must be disabled.
 
-The share panel writes a fragment or downloads a `.tickflow` file. Opening a fragment decodes, compiles, and offers the source as a candidate. It does not start an execution by itself. File export uses the same source rules.
+Infrastructure is defined using Terraform. Application checks, builds, and deployment are handled through CI/CD.
 
-Embed is an iframe of the same application plus `postMessage`. The parent sends a connect message. The frame answers with readiness, size, and runtime events. The protocol module itself does not touch the DOM. A publisher cannot turn on telemetry or the screen wake lock by message. The wake lock stays off until the user opts in and gestures in that view. It is released when the document hides, the execution pauses, the execution ends, the user opts out, or the view unmounts. A denial shows that the screen may sleep. It does not stop the execution.
+An application server and a server-side database are outside the core scope of the first version.
 
-### Telemetry
+## Persistence and Recovery
 
-The telemetry client lives beside the page, not inside `packages/runtime-core`, the compiler, the language package, or persistence. An empty endpoint disables it. A configured endpoint is an HTTPS URL ending in `/events`, with no credentials in the URL. I am not copying a live host into this page. The documented event body is a fixed object: schema version, event name, and `app` or `embed`. The notes list ten event names and forbid procedure source, titles, and execution ids. The same notes say the stack has not been provisioned in live AWS. Status: Partial, and off unless a build opts in.
+Drafts and runs are stored in IndexedDB. Persisted state is the source of truth for recovery and tab coordination.
 
-## Recovery and cross-tab sequence
+When the application is reopened, it must check whether each saved record is compatible with the current version. An incompatible record is preserved without automatic continuation, and the user is notified.
+
+For a compatible run, the system accounts for elapsed time and restores progress through successive transitions. Each transition is persisted before the next one is processed.
 
 ```mermaid
 sequenceDiagram
-  participant TabA
-  participant Core as runtime-core
-  participant IDB as IndexedDB tickflow-local
-  participant BC as BroadcastChannel tickflow-local-v1
-  participant TabB
-  loop recovery advance
-    TabA->>IDB: read committed execution
-    TabA->>Core: advance in recovery mode
-    Core-->>TabA: next state and missed history
-    TabA->>IDB: commit this step
-  end
-  Note over TabA,Core: stop at confirm, pause, blocked activation, a future wait, or a terminal status
-  BC-->>TabB: hint to reread
-  TabB->>IDB: read execution and history
-  Note over TabA,IDB: a live tone is a later path: claim the 6s lease and a ledger row, then Web Audio. Recovery does not replay the tone.
+    participant App as Browser Adapter
+    participant Store as Local Storage
+    participant Core as Execution Core
+
+    App->>Store: Load run
+    Store-->>App: Persisted state
+
+    alt Record format is incompatible
+        App->>App: Preserve the record and display an error
+    else Record format is supported
+        loop While a transition can proceed without user input
+            App->>Core: Compute transition using elapsed time
+            Core-->>App: New state and missed messages
+            App->>Store: Persist transition
+            Store-->>App: Confirm persistence
+        end
+        Note over App,Core: Stop at a future wait, confirmation, blocked step, pause, or completion
+    end
 ```
 
-## Target diagram
+Recovery must stop if persistence fails. Missed messages are added to the history without playing their sounds. User confirmation must never be performed automatically.
 
-The next figure is a hypothesis from the product notes. It is not a container in the Alpha tree. Registry, hosted runtime, desktop runtime, and a managed publisher service have no implementation here.
+The browser timer triggers timely state checks. A wait expires according to its persisted deadline, not the number of timer callbacks.
 
-```mermaid
-flowchart LR
-  source[tickflow source]
-  web[Web runtime in the browser]
-  hosted[Hosted runtime hypothesis]
-  desk[Desktop runtime hypothesis]
-  registry[Registry hypothesis]
-  managed[Managed publisher embed hypothesis]
+## Tab Coordination and Audio
 
-  source --> web
-  source --> hosted
-  source --> desk
-  registry -.-> source
-  managed -.-> web
-```
+Tabs within the same browser profile share local storage. Coordination must prevent lost updates and duplicate application of the same transition.
+
+Audio delivery uses one designated tab for a limited period. Before playing a sound, that tab must verify its ownership and record the delivery attempt.
+
+This approach prioritizes avoiding duplicate signals. If the tab fails between recording the attempt and playing the sound, the sound may be lost, but the message remains in the history.
+
+BroadcastChannel notifies other tabs of changes. Upon receiving a notification, a tab rereads persisted state. Channel unavailability must not prevent operation through shared storage.
+
+## Procedure Sharing and Embedding
+
+### Files and Links
+
+A procedure is shared as source text in a `.tickflow` file or a URL fragment. Encoding rules and size limits are defined in a separate sharing contract.
+
+An opened procedure must first be validated and previewed. Importing must not automatically replace the draft or start execution.
+
+Run state, history, and user-supplied values are excluded from the shared data.
+
+### Embedding
+
+Embedding uses an iframe and a versioned `postMessage` protocol.
+
+The application must validate the origin and structure of incoming messages. Permitted commands and events are defined by the integration contract.
+
+The publisher website can receive information about interface readiness, dimensions, and procedure execution. Interface readiness does not imply a successful start.
+
+Audio and screen wake prevention remain subject to user control and browser restrictions. The publisher page must not enable them by bypassing these conditions.
+
+## Telemetry
+
+Telemetry is optional and disabled by default. Its unavailability must not affect procedure execution.
+
+Event collection remains outside the execution core. Only agreed technical and product events are transmitted, excluding procedure source, titles, entered values, and run identifiers.
+
+If needed, event ingestion can be implemented as a separate serverless service using API Gateway, Lambda, and CloudWatch.
+
+## Future Development
+
+The architecture must accommodate:
+
+- server and local CLI execution adapters;
+- parallel branches with independent waits;
+- a procedure version registry;
+- embedding management for publishers.
+
+These capabilities are outside the first version. Adding them must preserve existing procedure behavior and keep the core independent of any particular execution environment.

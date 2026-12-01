@@ -158,7 +158,7 @@
 
 ## Functional requirements for later stages
 
-The requirements in this section are provided for later development and are not part of Alpha acceptance.
+The requirements in this section are provided for later development and are not part of MVP acceptance.
 
 ### Additional execution environments
 
@@ -339,7 +339,7 @@ The requirements in this section are provided for later development and are not 
 
 Legal and regulatory constraints are not defined in the source materials. This does not mean that applicable legal requirements are absent.
 
-## Outside Alpha
+## Outside MVP
 
 - Accounts, roles, and a centralized procedure registry.
 - Payment, subscriptions, and management of commercial access rights.
@@ -352,4 +352,4 @@ Legal and regulatory constraints are not defined in the source materials. This d
 - An installable application with a guaranteed restart without a network.
 - Storing and passing secrets in a procedure description.
 
-Leaving a function out of Alpha does not cancel the NFR-015 and NFR-016 requirements that later extension remain possible.
+Leaving a function out of MVP does not cancel the NFR-015 and NFR-016 requirements that later extension remain possible.
