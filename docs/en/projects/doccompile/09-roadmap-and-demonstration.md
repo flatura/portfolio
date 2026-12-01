@@ -17,13 +17,29 @@ Three areas remained at the design stage:
 - **Deterministic publishing.** Dedicated ECS Fargate workers for publishing workloads beyond Lambda's limits.
 
 ## Demo
+### Screenshots of the interface
 
-| Material | What it shows |
-|---|---|
-| `editor_main.png` | Markdown editing and local preview |
-| `mermaid_document.png` | A Mermaid architecture diagram in a styled document |
-| `transformation_before_after.png` | The original draft and the AI-transformed result |
-| `admin_history.png` | Job history and administrative monitoring |
+#### Markdown editor
+![Markdown editor](../../../assets/doccompile/ui.png)
+
+#### Transformation menu
+![Transformation menu](../../../assets/doccompile/transform_menu.png)
+
+#### Transformation in progress
+![Transformation in progress](../../../assets/doccompile/transform_in_progress.png)
+
+#### Transformation result
+![Transformation result](../../../assets/doccompile/transform_result.png)
+
+#### Users screen
+![Users screen](../../../assets/doccompile/admin_users.png)
+
+#### Versioning prompts
+![Versioning prompts](../../../assets/doccompile/admin_prompts.png)
+
+#### System settings
+![System settings](../../../assets/doccompile/admin_settings.png)
+
 
 An optional short GIF can show the full workflow from draft to PDF export. System diagrams are available in [Architecture and Integrations](06-architecture-and-integrations.md).
 
