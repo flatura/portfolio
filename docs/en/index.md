@@ -1,7 +1,6 @@
 # My mission
 
 <div class="home-hero" markdown>
-{ .home-focus }
 
 I work on complex domains, data, APIs, integrations, and architecture decisions, and carry them through implementation and verification. Four years of enterprise systems analysis, more than 10 years in IT; since late 2025, independent B2B products with specification-driven AI-assisted implementation under human review.
 
