@@ -44,7 +44,7 @@ DocCompile доведён до работающей SaaS-системы. Она 
 #### Экран результата преобразования
 
 <figure markdown>
-![Экран результата преобразования](../../../assets/doccompile/transform_ready.png)
+![Экран результата преобразования](../../../assets/doccompile/transform_result.png)
 <figcaption>Экран результата преобразования</figcaption>
 </figure>
 
