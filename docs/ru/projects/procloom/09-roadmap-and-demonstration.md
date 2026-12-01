@@ -49,16 +49,28 @@ confirm "Снимите стейк со сковороды"
 
 #### Редактор процедуры
 
+<figure markdown>
 ![Редактор процедуры](../../../assets/procloom/procedure_editor.png)
+<figcaption>Редактор процедуры</figcaption>
+</figure>
 
 #### Экран выполнения процедуры
 
+<figure markdown>
 ![Экран выполнения процедуры](../../../assets/procloom/procedure_execution.png)
+<figcaption>Экран выполнения процедуры</figcaption>
+</figure>
 
 #### Встраивание процедуры
 
+<figure markdown>
 ![Встраивание процедуры](../../../assets/procloom/procedure_embedding.png)
+<figcaption>Встраивание процедуры</figcaption>
+</figure>
 
 #### Запуск процедуры
 
+<figure markdown>
 ![Запуск процедуры](../../../assets/procloom/procedure_running.png)
+<figcaption>Запуск процедуры</figcaption>
+</figure>

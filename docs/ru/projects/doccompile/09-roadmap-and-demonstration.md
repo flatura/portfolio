@@ -21,25 +21,53 @@ DocCompile доведён до работающей SaaS-системы. Она 
 ### Скриншоты интерфейса
 
 #### Редактор Markdown
+
+<figure markdown>
 ![Редактор Markdown](../../../assets/doccompile/ui.png)
+<figcaption>Редактор Markdown</figcaption>
+</figure>
 
 #### Экран выбора преобразования
+
+<figure markdown>
 ![Экран преобразования](../../../assets/doccompile/transform_menu.png)
+<figcaption>Экран преобразования</figcaption>
+</figure>
 
 #### Экран преобразования
+
+<figure markdown>
 ![Экран преобразования](../../../assets/doccompile/transform_in_progress.png)
+<figcaption>Экран преобразования</figcaption>
+</figure>
 
 #### Экран результата преобразования
+
+<figure markdown>
 ![Экран результата преобразования](../../../assets/doccompile/transform_ready.png)
+<figcaption>Экран результата преобразования</figcaption>
+</figure>
 
 #### Экран пользователей системы
+
+<figure markdown>
 ![Экран пользователей системы](../../../assets/doccompile/admin_users.png)
+<figcaption>Экран пользователей системы</figcaption>
+</figure>
 
 #### Экран версионирования промптов
+
+<figure markdown>
 ![Экран версионирования промптов](../../../assets/doccompile/admin_promts.png)
+<figcaption>Экран версионирования промптов</figcaption>
+</figure>
 
 #### Экран настроек системы
+
+<figure markdown>
 ![Экран настроек системы](../../../assets/doccompile/admin_settings.png)
+<figcaption>Экран настроек системы</figcaption>
+</figure>
 
 
 ## Критерий возобновления

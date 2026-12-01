@@ -20,25 +20,53 @@ Three areas remained at the design stage:
 ### Screenshots of the interface
 
 #### Markdown editor
+
+<figure markdown>
 ![Markdown editor](../../../assets/doccompile/ui.png)
+<figcaption>Markdown editor</figcaption>
+</figure>
 
 #### Transformation menu
+
+<figure markdown>
 ![Transformation menu](../../../assets/doccompile/transform_menu.png)
+<figcaption>Transformation menu</figcaption>
+</figure>
 
 #### Transformation in progress
+
+<figure markdown>
 ![Transformation in progress](../../../assets/doccompile/transform_in_progress.png)
+<figcaption>Transformation in progress</figcaption>
+</figure>
 
 #### Transformation result
+
+<figure markdown>
 ![Transformation result](../../../assets/doccompile/transform_result.png)
+<figcaption>Transformation result</figcaption>
+</figure>
 
 #### Users screen
+
+<figure markdown>
 ![Users screen](../../../assets/doccompile/admin_users.png)
+<figcaption>Users screen</figcaption>
+</figure>
 
 #### Versioning prompts
+
+<figure markdown>
 ![Versioning prompts](../../../assets/doccompile/admin_prompts.png)
+<figcaption>Versioning prompts</figcaption>
+</figure>
 
 #### System settings
+
+<figure markdown>
 ![System settings](../../../assets/doccompile/admin_settings.png)
+<figcaption>System settings</figcaption>
+</figure>
 
 
 ## Criteria for Resuming Development

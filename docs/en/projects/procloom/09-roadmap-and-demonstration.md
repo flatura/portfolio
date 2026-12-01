@@ -49,15 +49,28 @@ The scenario demonstrates timers, execution controls, recovery, and sharing. Aud
 
 #### Procedure editor
 
+<figure markdown>
 ![Procedure editor](../../../assets/procloom/procedure_editor.png)
+<figcaption>Procedure editor</figcaption>
+</figure>
 
 #### Procedure execution screen
 
+<figure markdown>
 ![Procedure execution screen](../../../assets/procloom/procedure_execution.png)
+<figcaption>Procedure execution screen</figcaption>
+</figure>
 
 #### Embedding procedure
 
+<figure markdown>
 ![Embedding procedure](../../../assets/procloom/procedure_embedding.png)
+<figcaption>Embedding procedure</figcaption>
+</figure>
 
 #### Running procedure
+
+<figure markdown>
 ![Running procedure](../../../assets/procloom/procedure_running.png)
+<figcaption>Running procedure</figcaption>
+</figure>
