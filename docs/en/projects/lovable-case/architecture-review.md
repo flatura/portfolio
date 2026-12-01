@@ -12,6 +12,7 @@ This page assembles sections relevant to architecture review: goals, requirement
 - [Decisions, Trade-offs, and Risks](#decisions-trade-offs-and-risks)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
+
 {% include-markdown "./03-goals-requirements-and-constraints.md" heading-offset=1 %}
 {% include-markdown "./05-system-model.md" heading-offset=1 %}
 {% include-markdown "./06-architecture-and-integrations.md" heading-offset=1 %}

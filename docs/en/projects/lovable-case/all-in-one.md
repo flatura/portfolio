@@ -17,6 +17,7 @@ This page is assembled from compact project documentation sections. Individual s
 - [Architecture Decision Records](#architecture-decision-records)
 
 {% include-markdown "./summary.md" heading-offset=1 %}
+
 {% include-markdown "./01-overview.md" heading-offset=1 %}
 {% include-markdown "./02-context-and-problem.md" heading-offset=1 %}
 {% include-markdown "./03-goals-requirements-and-constraints.md" heading-offset=1 %}

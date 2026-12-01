@@ -57,7 +57,7 @@ Three areas remained at the design stage:
 #### Versioning prompts
 
 <figure markdown>
-![Versioning prompts](../../../assets/doccompile/admin_prompts.png)
+![Versioning prompts](../../../assets/doccompile/admin_promts.png)
 <figcaption>Versioning prompts</figcaption>
 </figure>
 
