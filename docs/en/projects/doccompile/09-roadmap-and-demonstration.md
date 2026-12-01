@@ -41,8 +41,6 @@ Three areas remained at the design stage:
 ![System settings](../../../assets/doccompile/admin_settings.png)
 
 
-An optional short GIF can show the full workflow from draft to PDF export. System diagrams are available in [Architecture and Integrations](06-architecture-and-integrations.md).
-
 ## Criteria for Resuming Development
 
 The project is complete as a portfolio case study. Development would resume when a specific user or organization has a recurring document preparation workflow that existing tools do not adequately support and demonstrates willingness to pay for controlled transformation.
