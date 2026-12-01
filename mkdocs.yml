@@ -1,4 +1,4 @@
-site_name: "Dmitry M. - Portfolio | Architecture & Systems Design"
+site_name: "Dmitry Morozov - Systems Analysis | Solution Design & Delivery"
 site_url: https://flatura.github.io/portfolio/
 
 validation:
@@ -51,20 +51,23 @@ plugins:
         - locale: ru
           name: Русский
           build: true
-          site_name: "Портфолио Дмитрия М. - Проектирование и системный анализ"
+          site_name: "Дмитрий Морозов - Системный анализ | Проектирование и реализация"
           nav:
             - Главная: index.md
             - Подход и услуги: services.md
             - Избранные проекты:
+                - selected-projects/index.md
                 - Watercolor on Pearl: projects/lovable-case/index.md
                 - Linnata: projects/botanical/index.md
                 - DocCompile: projects/doccompile/index.md
                 - ProcLoom: projects/procloom/index.md
             - Корпоративный опыт:
+                - enterprise/index.md
                 - ГИС железнодорожной логистики: projects/enterprise_gis/index.md
                 - Прогнозирование спроса и планирование FMCG: projects/fmcg_forecaster_planner.md
                 - FastMBO: projects/fastmbo/index.md
             - Инструменты и эксперименты:
+                - tools/index.md
                 - AI Operational Intelligence PoC: projects/ai_oip/index.md
                 - AWS Audio Transcriber: projects/serverless_transcriber/index.md
                 - PolylineMechanic: projects/polyline-mechanic/index.md
@@ -82,15 +85,18 @@ nav:
   - Home: index.md
   - Approach & Services: services.md
   - Selected Projects:
+      - selected-projects/index.md
       - Watercolor on Pearl: projects/lovable-case/index.md
       - Linnata: projects/botanical/index.md
       - DocCompile: projects/doccompile/index.md
       - ProcLoom: projects/procloom/index.md
   - Enterprise Experience:
+      - enterprise/index.md
       - Railway GIS: projects/enterprise_gis/index.md
       - FMCG Forecasting & Planning: projects/fmcg_forecaster_planner.md
       - FastMBO: projects/fastmbo/index.md
   - Tools & Experiments:
+      - tools/index.md
       - AI Operational Intelligence PoC: projects/ai_oip/index.md
       - AWS Audio Transcriber: projects/serverless_transcriber/index.md
       - PolylineMechanic: projects/polyline-mechanic/index.md

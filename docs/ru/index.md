@@ -1,75 +1,15 @@
-# Дмитрий Морозов
+# Моя миссия
 
 <div class="home-hero" markdown>
-
-Старший системный аналитик
-
-Сквозное проектирование решений и поставка
 { .home-focus }
 
-Работаю со сложными предметными областями, данными, API, интеграциями и архитектурными решениями и довожу их до реализации, проверки и сопровождения. Четыре года системного анализа корпоративных систем и более 10 лет в ИТ; с конца 2025 года - самостоятельные B2B-продукты со spec-driven реализацией, где ИИ - инструмент, ускоряющий поставку, но не проектирование.
+Работаю со сложными предметными областями, данными, API, интеграциями и архитектурными решениями и довожу их до реализации, проверки и сопровождения. Четыре года системного анализа корпоративных систем и более 10 лет в ИТ; с конца 2025 года - самостоятельные B2B-продукты со spec-driven реализацией под человеческим контролем.
 
 [LinkedIn](https://www.linkedin.com/in/morozovda-sa) · [GitHub](https://github.com/flatura) · [Upwork](https://upwork.com/freelancers/~0139dd3a8609dcc36e)
 
 </div>
 
-## Избранные проекты { #selected-projects }
-
-<div class="grid cards home-projects" markdown>
-
--   __Watercolor on Pearl__
-
-    ![Интерфейс Watercolor on Pearl](../assets/lovable_01/collage.png){ loading=lazy .off-glb }
-
-    Доработка MRP-системы на Lovable средствами AI-agentic SDLC.
-
-    Системный аналитик, владелец реализации доработки.
-
-    Supabase, Lovable, AI agentic SDLC
-    { .home-tags }
-
-    [Кейс](projects/lovable-case/index.md) · [Сайт](https://miniatures-on-pearl.lovable.app)
-
--   __Linnata__
-
-    ![Глобальная карта Linnata с поиском растений и участками коллекции](../assets/botanical/map.png){ loading=lazy .off-glb }
-
-    Разработка с нуля с погружением в сложный домен. B2B-платформа для живых ботанических коллекций: научная таксономия, коллекции на карте, обмен коллекциями.
-
-    Сооснователь и технический владелец архитектуры: от доменной модели до поставки пилота.
-
-    Java/Spring Boot, Angular, PostgreSQL, PostGIS
-    { .home-tags }
-
-    [Кейс](projects/botanical/index.md) · [Сайт](https://linnata.com)
-
--   __DocCompile__
-
-    ![Интерфейс DocCompile](../assets/doccompile/collage.png){ loading=lazy .off-glb }
-
-    SaaS для сборки профессиональных артефактов из Markdown: локальный рендер и AI-трансформации с учётом кредитов.
-
-    Основатель: владелец продукта, системный архитектор и владелец реализации.
-
-    docs-as-code, AWS serverless, AI-assisted delivery
-    { .home-tags }
-
-    [Кейс](projects/doccompile/index.md) · [Сайт](https://doccompile.com)
-
--   __ProcLoom__
-
-    ![Интерфейс ProcLoom](../assets/procloom/collage.png){ loading=lazy .off-glb }
-
-    Платформа для описания, запуска, публикации и встраивания исполняемых процедур, основанных на таймерах.
-
-    Автор концепции; системный аналитик и архитектор продукта; владелец реализации.
-
-    procedure as code, DSL, web runtime, AWS serverless, AI agentic SDLC
-    { .home-tags }
-
-    [Кейс](projects/procloom/index.md) · [Сайт](https://procloom.app)
-
-</div>
+{% include-markdown "./selected-projects/index.md" heading-offset=1 %}
 
 ## Корпоративный опыт
 
@@ -97,7 +37,7 @@
 
 ### Сквозная поставка
 
-Доведение спецификации до реализации и проверки; реализация с помощью ИИ остаётся под человеческим контролем.
+Доведение спецификации до реализации и проверки; реализация с помощью ИИ через цигбие агентные циклы.
 
 ## Контакты и доступность
 
