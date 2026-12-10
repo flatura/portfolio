@@ -40,6 +40,6 @@ Carrying a specification through implementation and verification, with AI-assist
 
 ## Contact and availability
 
-Fully remote contract work, and selected full-time Senior Systems Analyst and Solution Design roles. Part-time 20 hours per week.
+Fully remote contract work, and selected full-time Senior Systems Analyst and Solution Design roles.
 
 [LinkedIn](https://www.linkedin.com/in/morozovda-sa) · [GitHub](https://github.com/flatura) · [Upwork](https://upwork.com/freelancers/~0139dd3a8609dcc36e)
